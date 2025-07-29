@@ -205,8 +205,34 @@ Result: Real-time dashboard with sub-second load times, export functionality,
 
 ## 📚 Learn More
 
+- [How Agent Teams Collaborate](docs/agent-team.md) - See the magic behind team coordination
 - [Creating Custom Agents](docs/creating-agents.md) - Build specialists for your needs
 - [Architecture Guide](docs/architecture.md) - Technical deep dive
 - [Best Practices](docs/best-practices.md) - Get the most from your AI team
 
+## 💬 Join The Community
 
+- ⭐ **Star this repo** to show support
+- 🐛 [Report issues](https://github.com/vijaythecoder/awesome-claude-agents/issues)
+- 💡 [Share ideas](https://github.com/vijaythecoder/awesome-claude-agents/discussions)
+- 🎉 [Success stories](https://github.com/vijaythecoder/awesome-claude-agents/discussions/categories/show-and-tell)
+
+## 📄 License
+
+MIT License - Use freely in your projects!
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=vijaythecoder/awesome-claude-agents&type=Date)](https://www.star-history.com/#vijaythecoder/awesome-claude-agents&Date)
+---
+
+<p align="center">
+  <strong>Transform Claude Code into an AI development team that ships production-ready features</strong><br>
+  <em>Simple setup. Powerful results. Just describe and build.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/vijaythecoder/awesome-claude-agents">GitHub</a> •
+  <a href="docs/architecture.md">Documentation</a> •
+  <a href="https://github.com/vijaythecoder/awesome-claude-agents/discussions">Community</a>
+</p>
