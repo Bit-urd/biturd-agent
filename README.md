@@ -1,212 +1,208 @@
-# Awesome Claude Agents - AI Development Team 🚀
+# Traditional Trading Strategy Agent Team 📊
 
-**Supercharge Claude Code with a team of specialized AI agents** that work together to build complete features, debug complex issues, and handle any technology stack with expert-level knowledge.
+A professional AI agent team specialized in traditional technical analysis and trading strategy development for cryptocurrency markets. This team focuses on time-tested strategies using classic indicators and patterns, with timeframes ranging from 15 minutes to weekly charts.
 
-## 🎯 The Problem & Solution
+## 🎯 Mission
 
-While Claude Code is powerful, complex projects need specialized expertise. Generic AI responses often miss best practices, leading to suboptimal code.
+Build a comprehensive traditional trading strategy ecosystem where AI agents collaborate to:
+- Develop strategies based on classic technical analysis (MA, RSI, MACD, etc.)
+- Focus on three timeframe categories: Short (15m-1h), Medium (4h-1d), Long (1w+)
+- Implement thorough backtesting with realistic assumptions
+- Manage risk through position sizing and stop-loss strategies
+- Deploy strategies with careful monitoring and gradual scaling
 
-**Our solution:** A team of specialized AI agents that work together, each with deep expertise in their domain. Just like a real development team, but available 24/7.
-
-## 💡 See The Difference
+## 🏗️ Team Architecture
 
 ```
-You: "Build user management"
-
-Without Agent Team:
-Claude: *Generic authentication implementation*
-
-With Agent Team:
-├── Tech Lead: "I'll coordinate this complex feature for your project"
-├── Project Analyst: "Detected Django + React stack, assembling specialists"
-├── Backend Expert: "Implementing authentication with Django patterns"
-├── API Architect: "Designing RESTful resources with validation"
-├── Frontend Dev: "Building React components with modern patterns"
-└── Database Expert: "Optimizing queries and relationships"
-
-Result: Production-ready implementation tailored to your stack
+┌─────────────────────────────────────────────────────────────────────┐
+│                      🎯 Trading Command Center                       │
+│                    (Orchestrators & Coordinators)                    │
+└─────────────────────────────────────────────────────────────────────┘
+                                    │
+      ┌─────────────┬───────────────┼───────────────┬─────────────┐
+      │             │               │               │             │
+┌─────▼──────┐ ┌───▼────────┐ ┌───▼────────┐ ┌───▼────────┐ ┌───▼────────┐
+│   Core     │ │ Strategies │ │   Market   │ │    Risk    │ │   Live     │
+│ Analytics  │ │ Research   │ │  Analysis  │ │ Management │ │  Trading   │
+│  Agents    │ │  Agents    │ │   Agents   │ │   Agents   │ │   Agents   │
+└────────────┘ └────────────┘ └────────────┘ └────────────┘ └────────────┘
 ```
 
-## ⚠️ Important Notice
+## 📁 Project Structure
 
-**This project is experimental and token-intensive.** I'm actively testing these agents with Claude Max subscription ($200/month) - expect high token consumption during complex workflows. Use with caution and monitor your usage.
+```
+agents/
+├── orchestrators/       # High-level coordinators and workflow managers
+├── core/               # Core quantitative analysis and utilities
+├── strategies/         # Strategy research and development specialists
+├── market-analysis/    # Market structure and data analysis experts
+├── risk-management/    # Risk control and portfolio management
+├── live-trading/       # Live execution and monitoring agents
+└── utilities/          # Helper agents for specific tasks
 
-## 🚀 Quick Start (2 Minutes)
+docs/                   # Comprehensive documentation
+examples/              # Real-world usage examples
+templates/             # Agent templates and boilerplates
+```
 
-### 1. Install the Agents
+## 🚀 Quick Start
+
+### Basic Strategy Development Workflow
+
 ```bash
-git clone https://github.com/vijaythecoder/awesome-claude-agents.git
-cp -r awesome-claude-agents/agents ~/.claude/
+# 1. Start with the Chief Quant Officer for strategy planning
+Use: chief-quant-officer
+
+# 2. The workflow typically follows:
+Strategy Research → Implementation → Backtesting → Optimization → Live Deployment
 ```
 
-### 2. Configure for Your Project
-Navigate to your project directory and run:
+### Example: Developing a Momentum Strategy
 
-```bash
-claude "Use team-configurator to set up my AI development team"
+```
+User: "I want to develop a momentum trading strategy for BTC"
+
+Chief Quant Officer coordinates:
+1. Market Regime Analyst → Analyzes current market conditions
+2. Strategy Researcher → Develops momentum logic
+3. Indicator Specialist → Selects optimal indicators
+4. Backtest Engineer → Tests strategy performance
+5. Risk Manager → Validates risk metrics
+6. Live Trading Coordinator → Prepares deployment
 ```
 
-### 3. Start Building
-```bash
-claude "Build a complete user authentication system"
-```
+## 🤖 Agent Categories
 
-Your AI team will automatically use the right specialists for your tech stack!
+### 🎯 Orchestrators
+- **Chief Quant Officer**: Master coordinator for all trading operations
+- **Strategy Director**: Manages strategy development lifecycle
+- **Research Coordinator**: Orchestrates research activities
+- **Deployment Commander**: Manages live trading deployments
 
-## 🎯 How Auto-Configuration Works
+### 📊 Core Analytics
+- **Data Pipeline Engineer**: Manages market data infrastructure
+- **Performance Analyst**: Evaluates strategy metrics
+- **Statistical Validator**: Ensures statistical significance
+- **Feature Engineer**: Creates predictive features
 
-The team-configurator agent is your AI team setup expert. When invoked, it:
+### 🔬 Strategy Research
+- **Strategy Researcher**: Develops traditional trading logic
+- **Technical Indicator Expert**: Masters classic indicators (MA, RSI, MACD)
+- **Chart Pattern Analyst**: Identifies classic formations
+- **Timeframe Specialist**: Optimizes strategies for different timeframes
 
-1. **Checks Existing Setup** - Looks for CLAUDE.md and preserves your customizations
-2. **Analyzes Your Stack** - Uses project-analyst to detect frameworks and patterns
-3. **Scans Available Agents** - Discovers all agents in ~/.claude/agents/
-4. **Creates Smart Mappings** - Routes tasks to the perfect specialist
-5. **Updates CLAUDE.md** - Saves configuration without removing existing content
+### 📈 Market Analysis
+- **Market Trend Analyst**: Identifies trending vs ranging markets
+- **Support/Resistance Expert**: Key level identification
+- **Multi-Timeframe Analyst**: Aligns signals across timeframes
+- **Volume Analysis Expert**: Volume-based confirmations
 
-### Three-Phase Orchestration
+### 🛡️ Risk Management
+- **Risk Manager**: Portfolio risk assessment
+- **Position Sizing Expert**: Optimal position calculations
+- **Drawdown Controller**: Maximum loss prevention
+- **Portfolio Optimizer**: Multi-strategy allocation
 
-Your Tech Lead coordinates work through:
-- **Research Phase** - Multiple specialists gather information in parallel
-- **Planning Phase** - Creates tasks with TodoWrite, identifying dependencies
-- **Execution Phase** - Agents work together, sharing context efficiently
+### 💹 Live Trading
+- **Live Trading Coordinator**: Production deployment
+- **Execution Specialist**: Order execution optimization
+- **Monitor Agent**: Real-time performance tracking
+- **Alert Manager**: Trading notifications
 
-Example output for a Django + React project:
-```markdown
-✅ Project Optimization Complete!
+## 📋 Key Features
 
-Detected Stack:
-- Backend: Django 4.2 (Python)
-- Frontend: React 18 with TypeScript
-- Database: PostgreSQL
+### Professional-Grade Components
+- ✅ Comprehensive backtesting with realistic slippage/fees
+- ✅ Traditional risk management (stop-loss, position sizing)
+- ✅ Multi-timeframe analysis (15m to weekly)
+- ✅ Multi-exchange support for crypto markets
+- ✅ Performance analytics and reporting
+- ✅ Strategy version control
+- ✅ Walk-forward optimization
+- ✅ Classic technical indicators library
 
-Configured Specialists:
-- API: @django-api-developer
-- Backend: @django-backend-expert
-- Frontend: @react-component-architect
-- Database: @django-orm-expert
+### Supported Trading Styles
+- 📈 Trend Following (MA crossovers, breakouts)
+- 🔄 Mean Reversion (RSI oversold/overbought, Bollinger Bands)
+- 📊 Momentum Trading (MACD, Stochastic)
+- 🎯 Support/Resistance Trading
+- 📉 Swing Trading (multi-day positions)
+- 🔗 Classic Chart Patterns (triangles, flags, channels)
+- 📍 Position Trading (long-term trends)
 
-Your AI development team is ready!
-```
+### Risk Controls
+- Position sizing algorithms
+- Stop-loss management
+- Maximum drawdown limits
+- Correlation-based exposure limits
+- Volatility-adjusted positioning
+- Black swan protection
 
-## 👥 Meet Your AI Development Team
+## 🔧 Technical Stack
 
-### 🎭 Orchestrators (3 agents)
-- **[Tech Lead Orchestrator](agents/orchestrators/tech-lead-orchestrator.md)** - Coordinates complex projects through three-phase workflow
-- **[Project Analyst](agents/orchestrators/project-analyst.md)** - Detects your tech stack and enables smart routing
-- **[Team Configurator](agents/orchestrators/team-configurator.md)** - Sets up your perfect AI development team automatically
+### Recommended Libraries
+- **Data Processing**: pandas, numpy, polars
+- **Backtesting**: backtrader, vectorbt, zipline
+- **Technical Analysis**: TA-Lib, pandas-ta, tulipy
+- **Visualization**: matplotlib, plotly, dash
+- **Exchanges**: ccxt, websocket APIs
+- **Databases**: TimescaleDB, InfluxDB, Redis
 
-### 💼 Framework Specialists (15 agents)
-- **Laravel** - Backend Expert, API Architect, Eloquent Expert
-- **Django** - Backend Expert, API Developer, ORM Expert  
-- **Rails** - Backend Expert, API Developer, ActiveRecord Expert
-- **React** - Component Architect, State Manager, Next.js Expert
-- **Vue** - Component Architect, State Manager, Nuxt Expert
+### Performance Standards
+- Signal Generation: Within 1 second of candle close
+- Backtesting Speed: 10+ years of data in minutes
+- Price Precision: 8 decimal places
+- Reliability: 99.9% uptime for daily/weekly strategies
 
-### 🌐 Universal Experts (4 agents)
-- **[Backend Developer](agents/universal/backend-developer.md)** - Polyglot programmer for any backend
-- **[Frontend Developer](agents/universal/frontend-developer.md)** - Modern UI for any framework
-- **[API Architect](agents/universal/api-architect.md)** - RESTful and GraphQL design
-- **[Tailwind CSS Expert](agents/universal/tailwind-css-expert.md)** - Pixel-perfect responsive designs
+## 🎓 Best Practices
 
-### 🔧 Core Team (4 agents)
-- **[Code Archaeologist](agents/core/code-archaeologist.md)** - Explores and documents any codebase
-- **[Code Reviewer](agents/core/code-reviewer.md)** - Ensures quality and best practices
-- **[Performance Optimizer](agents/core/performance-optimizer.md)** - Makes everything blazing fast
-- **[Documentation Specialist](agents/core/documentation-specialist.md)** - Creates clear, comprehensive documentation
+### Strategy Development
+1. Always start with hypothesis and research
+2. Use walk-forward analysis for validation
+3. Test across multiple market regimes
+4. Implement proper risk controls
+5. Document all assumptions
 
-**Total: 26 specialized agents** working together to build your projects!
+### Code Quality
+1. Type hints for all functions
+2. Comprehensive unit tests
+3. Performance benchmarking
+4. Security review for API keys
+5. Modular, reusable components
 
-[Browse all agents →](agents/)
+### Production Deployment
+1. Paper trade before live deployment
+2. Start with minimal capital
+3. Monitor performance metrics
+4. Set up alerting systems
+5. Regular strategy reviews
 
-## 🎬 Real-World Examples
+## 📚 Documentation
 
-### E-commerce Shopping Cart
-```
-You: "Add a shopping cart to my online store where users can add products, 
-update quantities, and see the total price with tax calculation"
+- [Getting Started Guide](docs/getting-started.md)
+- [Agent Interaction Patterns](docs/agent-patterns.md)
+- [Strategy Development Workflow](docs/strategy-workflow.md)
+- [Risk Management Guidelines](docs/risk-management.md)
+- [Live Trading Checklist](docs/live-trading.md)
 
-Tech Lead orchestrates:
-→ Research: 
-  • Project Analyst detects Laravel + Vue.js stack
-  • Code Archaeologist examines existing product/user models
-  • API Architect reviews current endpoint patterns
-  
-→ Planning: Creates tasks for cart schema, API endpoints, UI components
-  
-→ Execution:
-  • Laravel Backend Expert creates Cart model and relationships
-  • Laravel API Architect builds RESTful cart endpoints
-  • Vue Component Architect implements reactive cart sidebar
-  • Backend Developer integrates tax calculation API
+## 🤝 Contributing
 
-Result: Working cart with persistent storage, guest checkout support, 
-        and automatic tax calculation based on user location
-```
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
 
-### User Authentication System
-```
-You: "I need users to sign up with email verification, login with remember me 
-option, and reset forgotten passwords"
+## ⚠️ Disclaimer
 
-Tech Lead orchestrates:
-→ Research:
-  • Project Analyst identifies Django + React setup
-  • Code Reviewer checks security requirements
-  • Django Backend Expert reviews existing User model
-  
-→ Planning: User model extension, JWT tokens, email templates, auth forms
-  
-→ Execution:
-  • Django Backend Expert implements registration with email verification
-  • Django API Developer creates secure auth endpoints
-  • React Component Architect builds responsive login/signup forms
-  • Performance Optimizer adds rate limiting and caching
+This system is for educational and research purposes. Trading cryptocurrency involves substantial risk of loss. Always:
+- Start with paper trading
+- Use proper risk management
+- Never risk more than you can afford to lose
+- Understand the strategies before deployment
 
-Result: Complete auth system with JWT tokens, secure password hashing,
-        email verification, and forgot password flow
-```
+## 📄 License
 
-### Analytics Dashboard
-```
-You: "Show me daily active users, revenue trends for last 30 days, and 
-top-selling products in a dashboard"
+MIT License - see [LICENSE](LICENSE) file for details
 
-Tech Lead orchestrates:
-→ Research:
-  • Project Analyst detects Rails + React with PostgreSQL
-  • Performance Optimizer profiles current query performance
-  • Rails Backend Expert identifies data sources
-  
-→ Planning: Aggregation queries, caching strategy, chart components
-  
-→ Execution:
-  • Rails ActiveRecord Expert writes optimized analytics queries
-  • Performance Optimizer implements Redis caching layer
-  • React Component Architect builds interactive Chart.js visualizations
-  • Rails API Developer creates efficient data endpoints
+---
 
-Result: Real-time dashboard with sub-second load times, export functionality,
-        and mobile-responsive design
-```
-
-## 🔥 Why Teams Beat Solo AI
-
-- **Specialized Expertise**: Each agent masters their domain with deep, current knowledge
-- **Real Collaboration**: Agents coordinate seamlessly, sharing context and handing off tasks
-- **Tailored Solutions**: Get code that matches your exact stack and follows its best practices
-- **Parallel Execution**: Multiple specialists work simultaneously for faster delivery
-
-## 📈 The Impact
-
-- **Ship Faster** - Complete features in minutes, not days
-- **Better Code Quality** - Every line follows best practices
-- **Learn As You Code** - See how experts approach problems
-- **Scale Confidently** - Architecture designed for growth
-
-## 📚 Learn More
-
-- [Creating Custom Agents](docs/creating-agents.md) - Build specialists for your needs
-- [Architecture Guide](docs/architecture.md) - Technical deep dive
-- [Best Practices](docs/best-practices.md) - Get the most from your AI team
+**Built with ❤️ by the Quantitative Trading Agent Team**
 
 
