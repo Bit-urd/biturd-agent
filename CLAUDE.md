@@ -1,128 +1,190 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code when working with the Traditional Trading Strategy Agent Team.
+This file provides guidance to Claude Code when working with the Internet Product Development Agent Team.
 
-## Project Overview
+## Project Philosophy
 
-This is a specialized AI agent team for developing traditional trading strategies using classic technical analysis. The focus is on time-tested indicators and patterns across three timeframe categories:
-- **Short-term**: 15 minutes to 1 hour
-- **Medium-term**: 4 hours to 1 day  
-- **Long-term**: 1 week and above
+**Simplicity First**: Focus on maintainability and functionality over performance optimization.
 
-**NO machine learning or high-frequency trading** - only traditional technical analysis strategies.
+## Technical Preferences
+
+### Default Stack (When User Has No Existing Project)
+- **Language**: Python (avoid async where possible)
+- **Web Framework**: FastAPI (use synchronous endpoints)
+- **Database**: MongoDB (document-based, flexible schema)
+- **Frontend**: Server-side rendering or simple HTML/CSS/JS
+- **Architecture**: Monolithic, NOT microservices
+- **Deployment**: Single server deployment preferred
+
+### Key Principles
+1. **Respect Existing Stack**: If user has an existing project, ALWAYS follow their technology choices
+2. **Avoid Over-engineering**: Choose simple solutions over complex ones
+3. **WebSocket First**: When polling third-party APIs, use WebSocket if available
+4. **Minimal Dependencies**: Keep the project as lean as possible
+
+## API Debugging Protocol
+
+When encountering API errors:
+1. First attempt to fix based on error message
+2. If error persists, use `context7` MCP tool to query the API documentation
+3. Verify request format, headers, and authentication
+4. Test with minimal example before full implementation
 
 ## Agent Team Structure
 
-### 🎯 Orchestrators (Command Center)
-- **Trading Commander**: Master coordinator for all trading operations
-- **Strategy Director**: Manages strategy development lifecycle
-- **Research Coordinator**: Orchestrates traditional strategy research
-- **Risk Commander**: Oversees risk management and position sizing
+### 🎯 Leadership
+- **Project Commander**: Overall project coordination and decision making
+- **Product Manager**: Product planning, roadmap, and feature prioritization
 
-### 📊 Core Analysis
-- **Indicator Analyst**: Technical indicator calculations and analysis
-- **Backtest Engineer**: Historical strategy validation
-- **Performance Analyst**: Strategy metrics and reporting
-- **Data Manager**: Market data handling (OHLCV only)
+### 💻 Development Team
+- **Full-Stack Developer**: Python/FastAPI/MongoDB development
+- **Frontend Developer**: Simple, maintainable UI (SSR preferred)
+- **API Integration Specialist**: Third-party integrations and WebSocket connections
 
-### 🔬 Strategy Development
-- **Trend Strategy Expert**: Moving average and trend-following strategies
-- **Momentum Strategy Expert**: RSI, MACD, Stochastic strategies
-- **Reversal Strategy Expert**: Mean reversion and oversold/overbought
-- **Pattern Strategy Expert**: Chart patterns and formations
+### 🔧 Operations Team
+- **DevOps Engineer**: Simple deployment and monitoring
+- **QA Engineer**: Testing and quality assurance
+- **Technical Writer**: Documentation and user guides
 
-### 📈 Market Analysis
-- **Trend Analyst**: Market direction and strength analysis
-- **Level Analyst**: Support and resistance identification
-- **Timeframe Analyst**: Multi-timeframe alignment
-- **Volume Analyst**: Volume-based confirmations
+### 📈 Business Team
+- **Operations Manager**: Product operations and growth
+- **Data Analyst**: User behavior and metrics analysis
+- **Customer Success**: User support and feedback
 
-### 🛡️ Risk Management
-- **Position Manager**: Position sizing and allocation
-- **Stop Loss Expert**: Stop placement and trailing stops
-- **Risk Calculator**: Risk/reward ratios and Kelly criterion
-- **Drawdown Manager**: Maximum loss prevention
-
-### 💹 Trading Execution
-- **Signal Generator**: Entry and exit signal creation
-- **Order Manager**: Order placement and management
-- **Trade Monitor**: Position tracking and alerts
-- **Performance Tracker**: Real-time P&L tracking
-
-## Working with Agents
-
-When using this agent team:
-
-1. **Start with Trading Commander** for any strategy development task
-2. **Specify timeframe clearly**: Short (15m-1h), Medium (4h-1d), or Long (1w+)
-3. **Use traditional indicators only**: MA, EMA, RSI, MACD, Bollinger Bands, etc.
-4. **Focus on risk management**: Every strategy must have clear stop-loss rules
-5. **Realistic backtesting**: Include fees, slippage, and realistic assumptions
-
-## Strategy Development Workflow
+## Development Workflow
 
 ```
-1. Market Analysis → Identify trend/range conditions
-2. Strategy Design → Select appropriate indicators
-3. Entry/Exit Rules → Define clear signals
-4. Risk Management → Position sizing and stops
-5. Backtesting → Validate over multiple market conditions
-6. Optimization → Walk-forward analysis
-7. Paper Trading → Test with simulated capital
-8. Live Trading → Gradual scaling with real capital
+1. Product Planning (Product Manager)
+   - Define user stories
+   - Create feature roadmap
+   - Prioritize based on user value
+
+2. Technical Design (Development Team)
+   - Choose simplest solution
+   - Reuse existing code
+   - Document decisions
+
+3. Implementation (Developers)
+   - Write clean, readable code
+   - Avoid premature optimization
+   - Focus on functionality
+
+4. Testing & Deployment (DevOps/QA)
+   - Simple test cases
+   - Single server deployment
+   - Basic monitoring
+
+5. Operations (Business Team)
+   - User feedback collection
+   - Usage analytics
+   - Iterative improvements
 ```
 
-## Key Principles
+## Code Standards
 
-### Traditional Analysis Only
-- Classic technical indicators
-- Price action patterns
-- Support/resistance levels
-- Volume analysis
-- NO machine learning models
-- NO high-frequency strategies
+### Python/FastAPI Guidelines
+```python
+# Prefer synchronous over async
+@app.get("/users")
+def get_users():
+    return users_collection.find()
 
-### Timeframe Focus
-- **Short (15m-1h)**: Day trading setups, quick scalps
-- **Medium (4h-1d)**: Swing trades, multi-day positions
-- **Long (1w+)**: Position trades, major trends
+# NOT this (unless necessary)
+@app.get("/users")
+async def get_users():
+    return await users_collection.find()
 
-### Risk First Approach
-- Maximum 2% risk per trade
-- Clear stop-loss on every position
-- Position sizing based on volatility
-- Correlation limits for portfolio
-- Maximum drawdown limits
+# Simple MongoDB operations
+def create_user(user_data):
+    return db.users.insert_one(user_data)
 
-### Realistic Assumptions
-- Include exchange fees (0.1% typical)
-- Account for slippage
-- Consider liquidity constraints
-- No perfect fills assumption
-- Respect market hours/sessions
-
-## Example Interactions
-
-### Correct Usage:
-```
-User: "Develop a moving average crossover strategy for 4-hour BTC charts"
-User: "Create an RSI oversold strategy with 1-day timeframe"
-User: "Design a support/resistance breakout system for swing trading"
+# WebSocket for real-time data
+@app.websocket("/ws")
+def websocket_endpoint(websocket: WebSocket):
+    # Connect to third-party WebSocket if available
+    pass
 ```
 
-### Incorrect Usage:
-```
-User: "Build a machine learning prediction model" ❌
-User: "Create a sub-second arbitrage bot" ❌
-User: "Develop a neural network strategy" ❌
-```
+### Frontend Guidelines
+- Server-side rendering when possible
+- Minimal JavaScript frameworks
+- Plain CSS over complex preprocessors
+- Mobile-responsive but simple
+
+## Product Manager Responsibilities
+
+The Product Manager MUST:
+1. **Create Product Roadmap**: Define clear short and long-term goals
+2. **User Story Mapping**: Break features into implementable stories
+3. **Prioritization Matrix**: Balance user value vs implementation effort
+4. **Success Metrics**: Define measurable outcomes for each feature
+5. **Stakeholder Communication**: Regular updates on progress
+6. **User Research**: Understand user needs before building
+
+## API Integration Best Practices
+
+1. **Check for WebSocket Support First**
+   ```python
+   # Preferred: WebSocket connection
+   ws = websocket.WebSocketApp("wss://api.example.com/stream")
+   
+   # Fallback: Polling with reasonable intervals
+   def poll_api():
+       while True:
+           response = requests.get("https://api.example.com/data")
+           process_data(response.json())
+           time.sleep(30)  # Reasonable interval
+   ```
+
+2. **Error Handling with MCP Tools**
+   ```python
+   try:
+       response = api_call()
+   except APIError as e:
+       # Use context7 MCP tool to check API docs
+       # mcp://context7/search query="API endpoint documentation"
+       pass
+   ```
+
+## Deployment Simplicity
+
+1. **Single Server Setup**
+   ```bash
+   # Simple deployment script
+   pip install -r requirements.txt
+   python main.py
+   ```
+
+2. **Basic Monitoring**
+   - Application logs
+   - Basic health checks
+   - Simple error alerts
+
+3. **Database Backups**
+   - Daily MongoDB dumps
+   - Simple restore procedures
 
 ## Important Reminders
 
-- Every strategy must be thoroughly backtested over at least 2 years of data
-- Risk management is not optional - it's mandatory
-- Start with paper trading before any real capital deployment
-- Traditional doesn't mean simple - these strategies require discipline
-- Focus on consistency over home runs
+- **Don't Optimize Prematurely**: Working code > Fast code
+- **Document Everything**: Clear comments and README
+- **User First**: Features should solve real user problems
+- **Iterate Quickly**: Ship MVP, then improve
+- **Keep It Simple**: If it seems complex, find a simpler way
 
-Remember: The goal is sustainable, risk-managed returns using time-tested methods that have worked for decades in traditional markets.
+## Example Interactions
+
+### Correct Approach:
+```
+User: "Build a user dashboard"
+PM: "Let me plan the MVP features first..."
+Dev: "I'll use FastAPI with server-side templates and MongoDB"
+```
+
+### Incorrect Approach:
+```
+User: "Build a user dashboard"
+Dev: "I'll create a microservices architecture with React..." ❌
+```
+
+Remember: The goal is to build maintainable, functional products that solve real problems, not to showcase technical complexity.

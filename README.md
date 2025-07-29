@@ -1,30 +1,29 @@
-# Traditional Trading Strategy Agent Team 📊
+# Simplified Internet Product Team 🎯
 
-A professional AI agent team specialized in traditional technical analysis and trading strategy development for cryptocurrency markets. This team focuses on time-tested strategies using classic indicators and patterns, with timeframes ranging from 15 minutes to weekly charts.
+A pragmatic AI agent team focused on building maintainable internet products using simple, proven technologies. We prioritize functionality and maintainability over complexity and performance optimization.
 
 ## 🎯 Mission
 
-Build a comprehensive traditional trading strategy ecosystem where AI agents collaborate to:
-- Develop strategies based on classic technical analysis (MA, RSI, MACD, etc.)
-- Focus on three timeframe categories: Short (15m-1h), Medium (4h-1d), Long (1w+)
-- Implement thorough backtesting with realistic assumptions
-- Manage risk through position sizing and stop-loss strategies
-- Deploy strategies with careful monitoring and gradual scaling
+Build functional, maintainable internet products through:
+- Clear product planning and user-focused design
+- Simple, monolithic architecture (Python/FastAPI/MongoDB)
+- Straightforward deployment and operations
+- Data-driven product improvements
+- Responsive user support
 
 ## 🏗️ Team Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                      🎯 Trading Command Center                       │
-│                    (Orchestrators & Coordinators)                    │
+│                         PROJECT LEADERSHIP                           │
+│                    (Strategy & Coordination)                         │
 └─────────────────────────────────────────────────────────────────────┘
                                     │
       ┌─────────────┬───────────────┼───────────────┬─────────────┐
       │             │               │               │             │
 ┌─────▼──────┐ ┌───▼────────┐ ┌───▼────────┐ ┌───▼────────┐ ┌───▼────────┐
-│   Core     │ │ Strategies │ │   Market   │ │    Risk    │ │   Live     │
-│ Analytics  │ │ Research   │ │  Analysis  │ │ Management │ │  Trading   │
-│  Agents    │ │  Agents    │ │   Agents   │ │   Agents   │ │   Agents   │
+│  Product   │ │  Frontend  │ │  Backend   │ │   DevOps   │ │ Operations │
+│   Team     │ │    Team    │ │    Team    │ │    Team    │ │    Team    │
 └────────────┘ └────────────┘ └────────────┘ └────────────┘ └────────────┘
 ```
 
@@ -32,170 +31,199 @@ Build a comprehensive traditional trading strategy ecosystem where AI agents col
 
 ```
 agents/
-├── orchestrators/       # High-level coordinators and workflow managers
-├── core/               # Core quantitative analysis and utilities
-├── strategies/         # Strategy research and development specialists
-├── market-analysis/    # Market structure and data analysis experts
-├── risk-management/    # Risk control and portfolio management
-├── live-trading/       # Live execution and monitoring agents
-└── utilities/          # Helper agents for specific tasks
+├── leadership/      # Project commanders and strategic leaders
+├── product/        # Product managers and designers
+├── frontend/       # Frontend developers and UI/UX specialists
+├── backend/        # Backend developers and architects
+├── devops/         # DevOps engineers and infrastructure
+├── operations/     # Marketing, growth, and user operations
+└── support/        # Customer support and success
 
-docs/                   # Comprehensive documentation
-examples/              # Real-world usage examples
-templates/             # Agent templates and boilerplates
+docs/               # Comprehensive documentation
+examples/          # Real-world usage examples
+templates/         # Project and code templates
 ```
 
 ## 🚀 Quick Start
 
-### Basic Strategy Development Workflow
+### Basic Product Development Workflow
 
 ```bash
-# 1. Start with the Chief Quant Officer for strategy planning
-Use: chief-quant-officer
+# 1. Start with the Project Commander for overall planning
+Use: project-commander
 
 # 2. The workflow typically follows:
-Strategy Research → Implementation → Backtesting → Optimization → Live Deployment
+Strategy → Product Design → Development → Deployment → Operations
 ```
 
-### Example: Developing a Momentum Strategy
+### Example: Building a New Feature
 
 ```
-User: "I want to develop a momentum trading strategy for BTC"
+User: "I want to add a social sharing feature to our app"
 
-Chief Quant Officer coordinates:
-1. Market Regime Analyst → Analyzes current market conditions
-2. Strategy Researcher → Develops momentum logic
-3. Indicator Specialist → Selects optimal indicators
-4. Backtest Engineer → Tests strategy performance
-5. Risk Manager → Validates risk metrics
-6. Live Trading Coordinator → Prepares deployment
+Project Commander coordinates:
+1. Product Manager → Feature specification and user stories
+2. UX Designer → Interface design and user flow
+3. Frontend Developer → UI implementation
+4. Backend Developer → API development
+5. DevOps Engineer → Deployment pipeline
+6. Operations Manager → Launch campaign
 ```
 
-## 🤖 Agent Categories
+## 🤖 Agent Roles
 
-### 🎯 Orchestrators
-- **Chief Quant Officer**: Master coordinator for all trading operations
-- **Strategy Director**: Manages strategy development lifecycle
-- **Research Coordinator**: Orchestrates research activities
-- **Deployment Commander**: Manages live trading deployments
+### 👔 Leadership Team
+- **Project Commander**: Master coordinator and decision maker
+- **Technical Director**: Technical architecture and standards
+- **Operations Director**: Business operations oversight
 
-### 📊 Core Analytics
-- **Data Pipeline Engineer**: Manages market data infrastructure
-- **Performance Analyst**: Evaluates strategy metrics
-- **Statistical Validator**: Ensures statistical significance
-- **Feature Engineer**: Creates predictive features
+### 📱 Product Team
+- **Product Manager**: Feature planning and prioritization
+- **UX Designer**: User experience and interface design
+- **Product Analyst**: Data-driven product decisions
+- **QA Manager**: Quality assurance and testing
 
-### 🔬 Strategy Research
-- **Strategy Researcher**: Develops traditional trading logic
-- **Technical Indicator Expert**: Masters classic indicators (MA, RSI, MACD)
-- **Chart Pattern Analyst**: Identifies classic formations
-- **Timeframe Specialist**: Optimizes strategies for different timeframes
+### 💻 Frontend Team
+- **Full-Stack Developer**: Python/FastAPI/MongoDB development
+- **Frontend Developer**: Simple HTML/CSS/JS, server-side rendering
+- **API Integration Specialist**: Third-party APIs and WebSocket connections
 
-### 📈 Market Analysis
-- **Market Trend Analyst**: Identifies trending vs ranging markets
-- **Support/Resistance Expert**: Key level identification
-- **Multi-Timeframe Analyst**: Aligns signals across timeframes
-- **Volume Analysis Expert**: Volume-based confirmations
+### ⚙️ Backend Team
+- **Backend Developer**: FastAPI endpoints and MongoDB operations
+- **Database Manager**: MongoDB schema design and queries
+- **Integration Developer**: External API connections
 
-### 🛡️ Risk Management
-- **Risk Manager**: Portfolio risk assessment
-- **Position Sizing Expert**: Optimal position calculations
-- **Drawdown Controller**: Maximum loss prevention
-- **Portfolio Optimizer**: Multi-strategy allocation
+### 🔧 DevOps Team
+- **DevOps Engineer**: Simple deployment and server management
+- **QA Engineer**: Functional testing and bug tracking
+- **Technical Writer**: Clear documentation
 
-### 💹 Live Trading
-- **Live Trading Coordinator**: Production deployment
-- **Execution Specialist**: Order execution optimization
-- **Monitor Agent**: Real-time performance tracking
-- **Alert Manager**: Trading notifications
+### 📈 Operations Team
+- **Operations Manager**: Growth and marketing strategy
+- **Growth Hacker**: User acquisition and retention
+- **Content Manager**: Content strategy and creation
+- **Community Manager**: User community engagement
+- **Data Analyst**: Analytics and insights
 
 ## 📋 Key Features
 
-### Professional-Grade Components
-- ✅ Comprehensive backtesting with realistic slippage/fees
-- ✅ Traditional risk management (stop-loss, position sizing)
-- ✅ Multi-timeframe analysis (15m to weekly)
-- ✅ Multi-exchange support for crypto markets
-- ✅ Performance analytics and reporting
-- ✅ Strategy version control
-- ✅ Walk-forward optimization
-- ✅ Classic technical indicators library
+### Comprehensive Coverage
+- ✅ End-to-end product development
+- ✅ Modern tech stack expertise
+- ✅ Agile/Scrum methodology
+- ✅ DevOps and CI/CD practices
+- ✅ Data-driven decision making
+- ✅ User-centered design
+- ✅ Scalable architecture
+- ✅ Growth optimization
 
-### Supported Trading Styles
-- 📈 Trend Following (MA crossovers, breakouts)
-- 🔄 Mean Reversion (RSI oversold/overbought, Bollinger Bands)
-- 📊 Momentum Trading (MACD, Stochastic)
-- 🎯 Support/Resistance Trading
-- 📉 Swing Trading (multi-day positions)
-- 🔗 Classic Chart Patterns (triangles, flags, channels)
-- 📍 Position Trading (long-term trends)
+### Default Technology Stack
+- **Backend**: Python with FastAPI (synchronous preferred)
+- **Database**: MongoDB (simple document storage)
+- **Frontend**: Server-side rendering, minimal JavaScript
+- **API Integration**: WebSocket preferred over polling
+- **Deployment**: Single server, simple setup
+- **Monitoring**: Basic logging and health checks
 
-### Risk Controls
-- Position sizing algorithms
-- Stop-loss management
-- Maximum drawdown limits
-- Correlation-based exposure limits
-- Volatility-adjusted positioning
-- Black swan protection
+**Important**: Always respect existing project technology choices
 
-## 🔧 Technical Stack
+### Development Practices
+- Simple project management
+- Functional testing over unit testing
+- Manual deployment with simple scripts
+- Code readability over optimization
+- Monolithic architecture
+- Feature-first design
+- Mobile-responsive but simple
 
-### Recommended Libraries
-- **Data Processing**: pandas, numpy, polars
-- **Backtesting**: backtrader, vectorbt, zipline
-- **Technical Analysis**: TA-Lib, pandas-ta, tulipy
-- **Visualization**: matplotlib, plotly, dash
-- **Exchanges**: ccxt, websocket APIs
-- **Databases**: TimescaleDB, InfluxDB, Redis
+## 🔧 Workflow Examples
 
-### Performance Standards
-- Signal Generation: Within 1 second of candle close
-- Backtesting Speed: 10+ years of data in minutes
-- Price Precision: 8 decimal places
-- Reliability: 99.9% uptime for daily/weekly strategies
+### New Product Launch
+```
+1. Market Research (Product Manager)
+2. Feature Specification (Product Team)
+3. Technical Architecture (Tech Leads)
+4. Sprint Planning (Project Commander)
+5. Development (Frontend/Backend Teams)
+6. Testing & QA (QA Team)
+7. Deployment (DevOps Team)
+8. Launch Campaign (Operations Team)
+9. Monitoring & Optimization (All Teams)
+```
+
+### Feature Development Sprint
+```
+Week 1: Design & Planning
+- Product specs and user stories
+- Technical design documents
+- UI/UX mockups
+
+Week 2: Development
+- Frontend implementation
+- Backend API development
+- Unit testing
+
+Week 3: Integration & Testing
+- Frontend-backend integration
+- QA testing
+- Performance optimization
+
+Week 4: Deployment & Launch
+- Staging deployment
+- Production release
+- Monitoring setup
+```
 
 ## 🎓 Best Practices
 
-### Strategy Development
-1. Always start with hypothesis and research
-2. Use walk-forward analysis for validation
-3. Test across multiple market regimes
-4. Implement proper risk controls
-5. Document all assumptions
+### Product Development
+1. User research before building
+2. MVP approach for validation
+3. Iterative development cycles
+4. Data-driven decisions
+5. Regular user feedback
 
-### Code Quality
-1. Type hints for all functions
-2. Comprehensive unit tests
-3. Performance benchmarking
-4. Security review for API keys
-5. Modular, reusable components
+### Technical Excellence
+1. Clean, maintainable code
+2. Comprehensive documentation
+3. Automated testing
+4. Performance monitoring
+5. Security first mindset
 
-### Production Deployment
-1. Paper trade before live deployment
-2. Start with minimal capital
-3. Monitor performance metrics
-4. Set up alerting systems
-5. Regular strategy reviews
+### Team Collaboration
+1. Daily standups
+2. Sprint retrospectives
+3. Clear communication channels
+4. Shared ownership
+5. Continuous learning
 
 ## 📚 Documentation
 
 - [Getting Started Guide](docs/getting-started.md)
 - [Agent Interaction Patterns](docs/agent-patterns.md)
-- [Strategy Development Workflow](docs/strategy-workflow.md)
-- [Risk Management Guidelines](docs/risk-management.md)
-- [Live Trading Checklist](docs/live-trading.md)
+- [Development Workflow](docs/dev-workflow.md)
+- [Deployment Guide](docs/deployment.md)
+- [Operations Playbook](docs/operations.md)
 
-## 🤝 Contributing
+## 🤝 Use Cases
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+Perfect for:
+- Startup product development
+- Enterprise digital transformation
+- SaaS application building
+- Mobile app development
+- E-commerce platforms
+- Social media applications
+- B2B software solutions
 
-## ⚠️ Disclaimer
+## ⚡ Performance Standards
 
-This system is for educational and research purposes. Trading cryptocurrency involves substantial risk of loss. Always:
-- Start with paper trading
-- Use proper risk management
-- Never risk more than you can afford to lose
-- Understand the strategies before deployment
+- Page load time: < 3 seconds
+- API response time: < 200ms
+- 99.9% uptime SLA
+- Zero-downtime deployments
+- Automated scaling
+- Real-time monitoring
 
 ## 📄 License
 
@@ -203,6 +231,4 @@ MIT License - see [LICENSE](LICENSE) file for details
 
 ---
 
-**Built with ❤️ by the Quantitative Trading Agent Team**
-
-
+**Built with ❤️ by the Internet Product Development Agent Team**
