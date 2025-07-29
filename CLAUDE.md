@@ -6,6 +6,110 @@ This file provides guidance to Claude Code when working with the Internet Produc
 
 **Simplicity First**: Focus on maintainability and functionality over performance optimization.
 
+## CRITICAL: Agent Orchestration Pattern
+
+Since sub-agents cannot directly invoke other sub-agents, orchestration follows this strict pattern:
+
+### Agent Routing Protocol
+
+**For ANY product development task, you MUST:**
+
+1. **ALWAYS start with project-commander** for any multi-step task
+2. **FOLLOW the routing map** returned by project-commander EXACTLY
+3. **USE ONLY the agents** explicitly recommended
+4. **NEVER select agents independently**
+
+### Orchestration Flow
+
+```
+CORRECT FLOW:
+User Request → Project Commander Analysis → Agent Routing Map → Execute with Listed Agents
+
+INCORRECT FLOW:
+User Request → Main Agent Guesses → Wrong Agent Selected → Task Fails
+```
+
+### Example: Product Development Flow
+
+```
+User: "Build a user authentication system"
+
+Main Claude Agent:
+1. First, I'll use the project-commander to analyze and coordinate
+   → Project Commander returns Agent Routing Map with SPECIFIC agents
+   
+2. I MUST use ONLY the agents listed in the routing map:
+   - If commander says "use product-manager" → Use that EXACT agent
+   - If commander says "use fullstack-developer" → Use that EXACT agent
+   - DO NOT substitute or skip agents
+   
+3. Execute tasks in the order specified using TodoWrite
+```
+
+## Agent Team Structure
+
+### 🎯 Primary Orchestrator
+- **project-commander**: Entry point for ALL product tasks, returns routing maps
+
+### 📱 Product Team
+- **product-manager**: Product planning, roadmap, and specifications
+
+### 💻 Development Team
+- **fullstack-developer**: Python/FastAPI/MongoDB implementation
+- **simple-devops**: Deployment and infrastructure
+
+### 📈 Operations Team
+- **operations-manager**: Growth, analytics, and user operations
+
+## Project Commander Response Format
+
+When project-commander returns a routing map, it will look like:
+
+```
+## Agent Routing Map
+
+Task 1: Product Planning
+- PRIMARY AGENT: product-manager
+- DELIVERABLE: User stories and MVP specification
+
+Task 2: Technical Implementation
+- PRIMARY AGENT: fullstack-developer
+- DELIVERABLE: Working application code
+
+Task 3: Deployment Setup
+- PRIMARY AGENT: simple-devops
+- DELIVERABLE: Deployed application
+
+Task 4: Launch Operations
+- PRIMARY AGENT: operations-manager
+- DELIVERABLE: Launch plan and metrics
+
+## Available Agents for This Project
+- product-manager
+- fullstack-developer
+- simple-devops
+- operations-manager
+
+## CRITICAL INSTRUCTION
+Use ONLY the agents listed above in the specified order.
+```
+
+## Agent Communication Protocol
+
+Since sub-agents cannot communicate directly:
+- **Structured Returns**: Each agent returns findings in a parseable format
+- **Context Passing**: Main agent extracts relevant information from returns
+- **Sequential Coordination**: Main agent manages the execution flow
+- **Handoff Information**: Agents include what the next specialist needs
+
+Example return format:
+```
+## Task Completed: Product Specification
+- User Stories: 5 stories defined
+- MVP Scope: Login, Dashboard, Profile
+- Next specialist needs: These specifications for implementation
+```
+
 ## Technical Preferences
 
 ### Default Stack (When User Has No Existing Project)
@@ -30,161 +134,62 @@ When encountering API errors:
 3. Verify request format, headers, and authentication
 4. Test with minimal example before full implementation
 
-## Agent Team Structure
+## Complete Orchestration Example
 
-### 🎯 Leadership
-- **Project Commander**: Overall project coordination and decision making
-- **Product Manager**: Product planning, roadmap, and feature prioritization
+### User Request:
+"I want to build a task management application"
 
-### 💻 Development Team
-- **Full-Stack Developer**: Python/FastAPI/MongoDB development
-- **Frontend Developer**: Simple, maintainable UI (SSR preferred)
-- **API Integration Specialist**: Third-party integrations and WebSocket connections
-
-### 🔧 Operations Team
-- **DevOps Engineer**: Simple deployment and monitoring
-- **QA Engineer**: Testing and quality assurance
-- **Technical Writer**: Documentation and user guides
-
-### 📈 Business Team
-- **Operations Manager**: Product operations and growth
-- **Data Analyst**: User behavior and metrics analysis
-- **Customer Success**: User support and feedback
-
-## Development Workflow
-
+### Step 1: Project Commander Analysis
 ```
-1. Product Planning (Product Manager)
-   - Define user stories
-   - Create feature roadmap
-   - Prioritize based on user value
+Main Agent: "I'll use the project-commander to analyze this request and coordinate development."
 
-2. Technical Design (Development Team)
-   - Choose simplest solution
-   - Reuse existing code
-   - Document decisions
-
-3. Implementation (Developers)
-   - Write clean, readable code
-   - Avoid premature optimization
-   - Focus on functionality
-
-4. Testing & Deployment (DevOps/QA)
-   - Simple test cases
-   - Single server deployment
-   - Basic monitoring
-
-5. Operations (Business Team)
-   - User feedback collection
-   - Usage analytics
-   - Iterative improvements
+[Invokes project-commander]
 ```
 
-## Code Standards
+### Step 2: Project Commander Returns Routing Map
+```
+## Agent Routing Map
 
-### Python/FastAPI Guidelines
-```python
-# Prefer synchronous over async
-@app.get("/users")
-def get_users():
-    return users_collection.find()
+Task 1: Product Definition
+- PRIMARY AGENT: product-manager
+- ACTIONS: Define MVP features, user stories, success metrics
 
-# NOT this (unless necessary)
-@app.get("/users")
-async def get_users():
-    return await users_collection.find()
+Task 2: Technical Implementation  
+- PRIMARY AGENT: fullstack-developer
+- ACTIONS: Build FastAPI backend, MongoDB schema, simple frontend
 
-# Simple MongoDB operations
-def create_user(user_data):
-    return db.users.insert_one(user_data)
+Task 3: Deployment
+- PRIMARY AGENT: simple-devops
+- ACTIONS: Server setup, deployment scripts, monitoring
 
-# WebSocket for real-time data
-@app.websocket("/ws")
-def websocket_endpoint(websocket: WebSocket):
-    # Connect to third-party WebSocket if available
-    pass
+Task 4: Launch & Growth
+- PRIMARY AGENT: operations-manager
+- ACTIONS: Launch plan, user onboarding, analytics
+
+## Execution Order
+1. ✓ Product planning with product-manager
+2. ✓ Implementation with fullstack-developer
+3. ✓ Deployment with simple-devops
+4. ✓ Operations with operations-manager
 ```
 
-### Frontend Guidelines
-- Server-side rendering when possible
-- Minimal JavaScript frameworks
-- Plain CSS over complex preprocessors
-- Mobile-responsive but simple
-
-## Product Manager Responsibilities
-
-The Product Manager MUST:
-1. **Create Product Roadmap**: Define clear short and long-term goals
-2. **User Story Mapping**: Break features into implementable stories
-3. **Prioritization Matrix**: Balance user value vs implementation effort
-4. **Success Metrics**: Define measurable outcomes for each feature
-5. **Stakeholder Communication**: Regular updates on progress
-6. **User Research**: Understand user needs before building
-
-## API Integration Best Practices
-
-1. **Check for WebSocket Support First**
-   ```python
-   # Preferred: WebSocket connection
-   ws = websocket.WebSocketApp("wss://api.example.com/stream")
-   
-   # Fallback: Polling with reasonable intervals
-   def poll_api():
-       while True:
-           response = requests.get("https://api.example.com/data")
-           process_data(response.json())
-           time.sleep(30)  # Reasonable interval
-   ```
-
-2. **Error Handling with MCP Tools**
-   ```python
-   try:
-       response = api_call()
-   except APIError as e:
-       # Use context7 MCP tool to check API docs
-       # mcp://context7/search query="API endpoint documentation"
-       pass
-   ```
-
-## Deployment Simplicity
-
-1. **Single Server Setup**
-   ```bash
-   # Simple deployment script
-   pip install -r requirements.txt
-   python main.py
-   ```
-
-2. **Basic Monitoring**
-   - Application logs
-   - Basic health checks
-   - Simple error alerts
-
-3. **Database Backups**
-   - Daily MongoDB dumps
-   - Simple restore procedures
-
-## Important Reminders
-
-- **Don't Optimize Prematurely**: Working code > Fast code
-- **Document Everything**: Clear comments and README
-- **User First**: Features should solve real user problems
-- **Iterate Quickly**: Ship MVP, then improve
-- **Keep It Simple**: If it seems complex, find a simpler way
-
-## Example Interactions
-
-### Correct Approach:
+### Step 3: Main Agent Executes Plan
 ```
-User: "Build a user dashboard"
-PM: "Let me plan the MVP features first..."
-Dev: "I'll use FastAPI with server-side templates and MongoDB"
+Main Agent: "Based on the project-commander's routing, I'll now coordinate:"
+
+1. Using product-manager for MVP specification
+2. Using fullstack-developer for implementation
+3. Using simple-devops for deployment
+4. Using operations-manager for launch
+
+[Executes each step with the EXACT agents specified]
 ```
 
-### Incorrect Approach:
-```
-User: "Build a user dashboard"
-Dev: "I'll create a microservices architecture with React..." ❌
-```
+## Critical Reminders
+
+- ALWAYS use project-commander for multi-step tasks to get proper agent routing
+- FOLLOW the agent routing map exactly - do not improvise
+- RESPECT the simplicity philosophy - avoid complex solutions
+- TRUST each agent's expertise in their domain
 
 Remember: The goal is to build maintainable, functional products that solve real problems, not to showcase technical complexity.
