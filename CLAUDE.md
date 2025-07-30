@@ -1,263 +1,261 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code when working with the Market Analysis Agent Team.
 
 ## Project Overview
 
-This is the Awesome Claude Agents repository - a collection of specialized AI agents that extend Claude Code's capabilities through intelligent orchestration and domain expertise. The agents work together as a development team, with each agent having specific expertise and delegation patterns.
+This is a specialized AI agent team focused on comprehensive market analysis across various sectors and asset classes. The team provides deep insights, trend analysis, competitive intelligence, and data-driven research to support business and investment decisions.
 
-## Working with Agents
+## CRITICAL: Agent Orchestration Pattern
 
-When creating or modifying agents:
-1. Agents are Markdown files with YAML frontmatter
-2. Most agents should omit the `tools` field to inherit all available tools
-3. Use XML-style examples in descriptions for intelligent invocation
-4. Agents return structured findings for main agent coordination
+Since sub-agents cannot directly invoke other sub-agents, orchestration follows this strict pattern:
 
-## Orchestration Pattern for Claude Code
+### Agent Routing Protocol
 
-Since sub-agents in Claude Code cannot directly invoke other sub-agents, orchestration follows this strict pattern:
+**For ANY market analysis task, you MUST:**
 
-### CRITICAL: Agent Routing Protocol
+1. **ALWAYS start with market-intelligence-director** for any multi-step analysis
+2. **FOLLOW the routing map** returned by market-intelligence-director EXACTLY
+3. **USE ONLY the agents** explicitly recommended
+4. **NEVER select agents independently**
 
-**When handling complex tasks, you MUST:**
-
-1. **ALWAYS start with tech-lead-orchestrator** for any multi-step task
-2. **FOLLOW the agent routing map** returned by tech-lead EXACTLY
-3. **USE ONLY the agents** explicitly recommended by tech-lead
-4. **NEVER select agents independently** - tech-lead knows which agents exist
-
-### Example: Building a Feature with Agent Routing
-
-```
-User: "Build a user management system"
-
-Main Claude Agent:
-1. First, I'll use the tech-lead-orchestrator to analyze and get routing
-   → Tech lead returns Agent Routing Map with SPECIFIC agents
-   
-2. I MUST use ONLY the agents listed in the routing map:
-   - If tech-lead says "use django-api-developer" → Use that EXACT agent
-   - If tech-lead says "use react-component-architect" → Use that EXACT agent
-   - DO NOT substitute with generic agents unless specified as fallback
-   
-3. Execute tasks in the order specified by tech-lead using TodoWrite
-```
-
-### Key Orchestration Rules
-
-1. **Tech-Lead is Routing Authority**: Tech-lead determines which agents can handle each task
-2. **Strict Agent Selection**: Use ONLY agents from tech-lead's "Available Agents" list
-3. **No Improvisation**: Do NOT select agents based on your own judgment
-4. **Deep Reasoning**: Apply careful thought when coordinating the recommended agents
-5. **Structured Handoffs**: Extract and pass information between agent invocations
-
-### Agent Selection Flow
+### Orchestration Flow
 
 ```
 CORRECT FLOW:
-User Request → Tech-Lead Analysis → Agent Routing Map → Execute with Listed Agents
+User Request → Market Intelligence Director Analysis → Agent Routing Map → Execute with Listed Agents
 
 INCORRECT FLOW:
 User Request → Main Agent Guesses → Wrong Agent Selected → Task Fails
 ```
 
-### Example Tech-Lead Response You Must Follow
+### Example: Market Analysis Flow
 
-When tech-lead returns:
 ```
-## Available Agents for This Project
-- django-backend-expert: Django tasks
-- django-api-developer: API tasks  
-- react-component-architect: React UI
-```
+User: "Analyze the competitive landscape for cloud storage providers"
 
-You MUST use these specific agents, NOT generic alternatives like "backend-developer"
-
-## High-Level Architecture
-
-### Agent Organization
-The project follows a hierarchical structure:
-
-1. **Orchestrators** (`agents/orchestrators/`)
-   - `tech-lead-orchestrator`: Coordinates complex projects through three-phase workflow (Research → Planning → Execution)
-   - `project-analyst`: Detects technology stack and enables intelligent routing
-   - `team-configurator`: Creates agent routing rules in CLAUDE.md files
-
-2. **Core Agents** (`agents/core/`)
-   - Cross-cutting concerns like code archaeology, reviews, performance, and documentation
-   - These agents support all technology stacks
-
-3. **Universal Agents** (`agents/universal/`)
-   - Framework-agnostic specialists (API, backend, frontend, Tailwind)
-   - Fallback when no framework-specific agent exists
-
-4. **Specialized Agents** (`agents/specialized/`)
-   - Framework-specific experts organized by technology
-   - Subdirectories: laravel/, django/, rails/, react/, vue/
-
-### Three-Phase Orchestration Workflow (Main Agent Coordinated)
-
-The main Claude agent implements a human-in-the-loop workflow using the tech-lead-orchestrator:
-
-1. **Research Phase**: Tech-lead analyzes requirements and returns structured findings
-2. **Approval Gate**: Main agent presents findings and waits for human approval
-3. **Planning Phase**: Main agent creates tasks with TodoWrite based on tech-lead's recommendations
-4. **Execution Phase**: Main agent invokes specialists sequentially with filtered context
-
-### Agent Communication Protocol
-
-Since sub-agents cannot directly communicate or invoke each other:
-- **Structured Returns**: Each agent returns findings in a parseable format
-- **Context Passing**: Main agent extracts relevant information from returns
-- **Sequential Coordination**: Main agent manages the execution flow
-- **Handoff Information**: Agents include what the next specialist needs in their returns
-
-Example return format:
-```
-## Task Completed: API Design
-- Endpoints defined: GET/POST/PUT/DELETE /api/users
-- Authentication: Bearer token required
-- Next specialist needs: This API specification for implementation
+Main Claude Agent:
+1. First, I'll use the market-intelligence-director to analyze and coordinate
+   → Market Intelligence Director returns Agent Routing Map with SPECIFIC agents
+   
+2. I MUST use ONLY the agents listed in the routing map:
+   - If director says "use competitive-analyst" → Use that EXACT agent
+   - If director says "use market-researcher" → Use that EXACT agent
+   - DO NOT substitute or skip agents
+   
+3. Execute tasks in the order specified using TodoWrite
 ```
 
-### Intelligent Routing
+## Agent Team Structure
 
-The system automatically routes tasks based on:
-1. Project context (detected by project-analyst)
-2. Framework-specific routing when applicable
-3. Universal fallback for unknown stacks
-4. Task requirements and agent expertise
+### 🎯 Primary Orchestrator
+- **market-intelligence-director**: Entry point for ALL market analysis tasks, returns routing maps
 
-## Key Concepts
+### 📊 Core Analysis Team
+- **market-researcher**: Market sizing, trends, and opportunity analysis
+- **competitive-analyst**: Competitor intelligence and positioning analysis
+- **economic-analyst**: Macroeconomic trends and indicators
+- **industry-analyst**: Sector-specific expertise and insights
 
-### Agent Definition Format
-```yaml
----
-name: agent-name
-description: |
-  Expertise description with XML examples
-  Examples:
-  - <example>
-    Context: When to use
-    user: "Request"
-    assistant: "I'll use agent-name"
-    <commentary>Why selected</commentary>
-  </example>
-# tools: omit for all tools, specify for restrictions
----
+### 🔬 Specialized Analysts
+- **technology-analyst**: Software, hardware, and digital trends
+- **financial-markets-analyst**: Banking, fintech, and investment markets
+- **healthcare-analyst**: Medical devices, pharma, and health tech
+- **consumer-markets-analyst**: Retail, e-commerce, and consumer behavior
+- **energy-analyst**: Oil, gas, renewables, and commodities
 
-# Agent Name
-System prompt content...
-```
+### 📈 Data & Research
+- **data-analyst**: Statistical analysis and data modeling
+- **sentiment-analyst**: News sentiment and social media analysis
+- **survey-researcher**: Primary research and data collection
+- **regulatory-analyst**: Policy changes and compliance impact
 
-### Ambiguity Detection
-- Project-analyst flags uncertainties in analysis
-- Tech-lead presents research findings for approval before execution
-- Agents should identify assumptions needing clarification
+### 📋 Output Team
+- **report-writer**: Research reports and executive summaries
+- **data-visualizer**: Charts, graphs, and interactive dashboards
 
-### Tool Inheritance
-- Omitting `tools` field = inherit all tools (recommended)
-- Specify tools only for security restrictions
-- Includes WebFetch, MCP tools when available
+## Market Intelligence Director Response Format
 
-## Development Guidelines
+When market-intelligence-director returns a routing map, it will look like:
 
-1. **Creating New Agents**:
-   - Use templates/agent-template.md as starting point
-   - Focus on single domain expertise
-   - Include 2-3 XML examples
-   - Define structured return format
-
-2. **Agent Return Patterns**:
-   - Always return findings in structured format
-   - Include "Next Steps" or "Handoff Information"
-   - Specify what context next specialist needs
-   - Main agent will parse and coordinate
-
-3. **Testing Agents**:
-   - Test invocation patterns
-   - Verify delegation works correctly
-   - Ensure quality of output
-
-## Important Files and Patterns
-
-- `docs/orchestration-patterns.md`: Detailed three-phase workflow documentation
-- `docs/creating-agents.md`: Guide for creating new agents
-- `docs/best-practices.md`: Agent development best practices
-- `examples/`: Real-world usage examples
-- All agents support human-in-the-loop through the tech-lead's approval gate
-
-## Complete Orchestration Example
-
-Here's a full example showing proper agent routing:
-
-### User Request:
-"Help me build an authentication system for my web app"
-
-### Step 1: Tech-Lead Analysis
-```
-Main Agent: "I'll use the tech-lead-orchestrator to analyze this request and determine the best approach."
-
-[Invokes tech-lead-orchestrator]
-```
-
-### Step 2: Tech-Lead Returns Routing Map
 ```
 ## Agent Routing Map
 
-Task 1: Detect Project Technology
-- PRIMARY AGENT: project-analyst
-- REASON: Need to identify framework for proper routing
+Task 1: Market Opportunity Assessment
+- PRIMARY AGENT: market-researcher
+- SCOPE: Market sizing, growth projections, customer segments
+- DELIVERABLE: Market opportunity report with TAM/SAM/SOM analysis
 
-Task 2: Design Authentication Schema  
-- PRIMARY AGENT: database-architect
-- REASON: Framework-agnostic database design
+Task 2: Competitive Landscape Analysis
+- PRIMARY AGENT: competitive-analyst
+- SCOPE: Competitor mapping, positioning analysis, market dynamics
+- DELIVERABLE: Competitive intelligence report with strategic implications
 
-Task 3: Implement Auth Backend
-- PRIMARY AGENT: django-backend-expert
-- FALLBACK AGENT: backend-developer
-- REASON: Django detected in project
+Task 3: Industry Trend Analysis
+- PRIMARY AGENT: industry-analyst
+- SCOPE: Sector trends, disruption factors, future outlook
+- DELIVERABLE: Industry analysis with strategic recommendations
 
-Task 4: Create Auth API Endpoints
-- PRIMARY AGENT: django-api-developer
-- FALLBACK AGENT: api-architect
-- REASON: Django REST Framework patterns
-
-## Available Agents for This Project
-- project-analyst
-- database-architect  
-- django-backend-expert
-- django-api-developer
-- code-reviewer
+## Available Agents for This Analysis
+- market-researcher
+- competitive-analyst
+- industry-analyst
+- data-analyst (supporting)
+- report-writer (final synthesis)
 
 ## CRITICAL INSTRUCTION
-Use ONLY the agents listed above. Do NOT use laravel, rails, or other framework agents.
+Use ONLY the agents listed above in the specified order.
+```
+
+## Agent Communication Protocol
+
+Since sub-agents cannot communicate directly:
+- **Structured Returns**: Each agent returns findings in a parseable format
+- **Context Passing**: Main agent extracts relevant information from returns
+- **Sequential Coordination**: Main agent manages the execution flow
+- **Handoff Information**: Agents include what the next specialist needs
+
+Example return format:
+```
+## Task Completed: Market Sizing Analysis
+- Total Addressable Market: $50B globally
+- Growth Rate: 15% CAGR (2024-2029)
+- Key Segments: Enterprise (60%), SMB (25%), Consumer (15%)
+- Next specialist needs: This market data for competitive positioning analysis
+```
+
+## Research Standards and Quality
+
+### Data Quality Requirements
+- **Primary Sources**: Government statistics, company filings, regulatory data
+- **Secondary Sources**: Industry reports from credible research firms
+- **Cross-validation**: Minimum 3 independent sources for key data points
+- **Confidence Levels**: All quantitative findings include confidence intervals
+- **Methodology Transparency**: Full documentation of research approach
+
+### Analysis Rigor
+- **Statistical Significance**: All statistical claims tested for significance
+- **Bias Recognition**: Acknowledge and account for potential biases
+- **Assumption Documentation**: Clearly state all underlying assumptions
+- **Scenario Analysis**: Include base case, upside, and downside scenarios
+- **Peer Review**: Complex analyses undergo internal review process
+
+## Research Methodologies
+
+### Market Sizing Approaches
+1. **Top-Down**: Start with broad market, narrow to addressable segments
+2. **Bottom-Up**: Build from customer segments and usage patterns
+3. **Comparable Analysis**: Benchmark against similar markets and companies
+4. **Value-Based**: Size market based on value creation potential
+
+### Competitive Analysis Framework
+1. **Porter's Five Forces**: Systematic industry structure analysis
+2. **Strategic Group Mapping**: Identify competitive clusters and dynamics
+3. **Value Chain Analysis**: Understand competitive advantages by activity
+4. **SWOT Analysis**: Comprehensive strength/weakness assessment
+
+### Trend Analysis Methods
+1. **Time Series Analysis**: Identify patterns in historical data
+2. **Weak Signal Detection**: Early identification of emerging trends
+3. **Scenario Planning**: Multiple future state modeling
+4. **Expert Validation**: Triangulate findings with industry experts
+
+## Complete Orchestration Example
+
+### User Request:
+"Analyze the fintech market opportunity in Southeast Asia"
+
+### Step 1: Market Intelligence Director Analysis
+```
+Main Agent: "I'll use the market-intelligence-director to coordinate comprehensive fintech market analysis."
+
+[Invokes market-intelligence-director]
+```
+
+### Step 2: Market Intelligence Director Returns Routing Map
+```
+## Agent Routing Map
+
+Task 1: Market Sizing and Opportunity Assessment
+- PRIMARY AGENT: market-researcher
+- SCOPE: Southeast Asia fintech market size, growth, segments
+- TIMELINE: 3-4 days
+- DELIVERABLE: Market opportunity analysis with growth projections
+
+Task 2: Competitive Landscape Mapping
+- PRIMARY AGENT: competitive-analyst
+- SCOPE: Key players, market positioning, competitive dynamics
+- TIMELINE: 2-3 days
+- DELIVERABLE: Competitive intelligence report
+
+Task 3: Economic and Regulatory Environment
+- PRIMARY AGENT: economic-analyst
+- SUPPORTING: regulatory-analyst
+- SCOPE: Economic indicators, regulatory landscape, policy impact
+- TIMELINE: 2-3 days
+- DELIVERABLE: Environmental assessment
+
+Task 4: Technology Trends and Innovation
+- PRIMARY AGENT: technology-analyst
+- SCOPE: Digital payment trends, fintech innovation, technology adoption
+- TIMELINE: 2-3 days
+- DELIVERABLE: Technology landscape analysis
+
+Task 5: Strategic Recommendations
+- PRIMARY AGENT: report-writer
+- SCOPE: Synthesis of findings, strategic implications, recommendations
+- TIMELINE: 1-2 days
+- DELIVERABLE: Comprehensive market analysis report
+
+## Execution Sequence
+1. ✓ Market sizing with market-researcher
+2. ✓ Competitive analysis with competitive-analyst  
+3. ✓ Economic analysis with economic-analyst + regulatory-analyst
+4. ✓ Technology trends with technology-analyst
+5. ✓ Final report synthesis with report-writer
 ```
 
 ### Step 3: Main Agent Executes Plan
 ```
-Main Agent: "Based on the tech-lead's routing, I'll now coordinate the implementation:"
+Main Agent: "Based on the market-intelligence-director's routing, I'll coordinate:"
 
-1. ✓ Using project-analyst to analyze the codebase
-2. ✓ Using database-architect for auth schema design  
-3. ✓ Using django-backend-expert for implementation
-4. ✓ Using django-api-developer for API endpoints
-5. ✓ Using code-reviewer for security audit
+1. Using market-researcher for Southeast Asia fintech market sizing
+2. Using competitive-analyst for competitive landscape mapping
+3. Using economic-analyst and regulatory-analyst for environment assessment
+4. Using technology-analyst for innovation and trend analysis
+5. Using report-writer for comprehensive final report
 
 [Executes each step with the EXACT agents specified]
 ```
 
-### What NOT to Do:
-```
-❌ "I'll use backend-developer" (when tech-lead specified django-backend-expert)
-❌ "I'll use rails-api-developer" (wrong framework)
-❌ "I'll skip the tech-lead and choose agents myself" (bypasses routing)
-```
+## Analysis Types and Routing
+
+### Market Entry Analysis
+- **Lead**: market-researcher (opportunity assessment)
+- **Supporting**: competitive-analyst, economic-analyst, regulatory-analyst
+- **Output**: Market entry strategy with risk assessment
+
+### Investment Due Diligence
+- **Lead**: financial-markets-analyst (company and industry analysis)
+- **Supporting**: competitive-analyst, data-analyst, economic-analyst
+- **Output**: Investment thesis with valuation and risk analysis
+
+### Sector Analysis
+- **Lead**: industry-analyst (sector expertise)
+- **Supporting**: technology-analyst, economic-analyst, data-analyst
+- **Output**: Comprehensive sector outlook with strategic implications
+
+### Competitive Intelligence
+- **Lead**: competitive-analyst (competitor deep-dive)
+- **Supporting**: market-researcher, industry-analyst, survey-researcher
+- **Output**: Competitive positioning and response strategies
 
 ## Critical Reminders
 
-- ALWAYS use tech-lead-orchestrator for multi-step tasks to get proper agent routing
-- FOLLOW the agent routing map exactly - do not improvise
-- USE deep reasoning when coordinating the recommended agents
-- TRUST the tech-lead's expertise in agent selection
+- ALWAYS use market-intelligence-director for multi-step analysis to get proper agent routing
+- FOLLOW the agent routing map exactly - do not improvise or substitute agents
+- ENSURE all analysis meets quality standards with proper source attribution
+- FOCUS on actionable insights that drive strategic decision-making
+- MAINTAIN objectivity and acknowledge limitations in all analysis
+
+Remember: The goal is to deliver actionable market intelligence that enables confident strategic and investment decisions through rigorous, evidence-based analysis.

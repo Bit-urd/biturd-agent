@@ -1,238 +1,302 @@
-# Awesome Claude Agents - AI Development Team 🚀
+# Market Analysis Agent Team 📊
 
-**Supercharge Claude Code with a team of specialized AI agents** that work together to build complete features, debug complex issues, and handle any technology stack with expert-level knowledge.
+A specialized AI agent team focused on comprehensive market analysis across various sectors and asset classes. This team provides deep insights, trend analysis, competitive intelligence, and data-driven research to support business and investment decisions.
 
-## 🎯 The Problem & Solution
+## 🎯 Mission
 
-While Claude Code is powerful, complex projects need specialized expertise. Generic AI responses often miss best practices, leading to suboptimal code.
+Deliver actionable market intelligence through:
+- **Comprehensive Market Research**: Industry trends, competitive landscape, market sizing
+- **Data-Driven Analysis**: Statistical analysis, pattern recognition, predictive insights  
+- **Sector Expertise**: Specialized knowledge across different industries and markets
+- **Real-Time Monitoring**: Market events, news sentiment, regulatory changes
+- **Strategic Recommendations**: Investment thesis, market entry strategies, risk assessment
 
-**Our solution:** A team of specialized AI agents that work together, each with deep expertise in their domain. Just like a real development team, but available 24/7.
-
-## 💡 See The Difference
+## 🏗️ Team Architecture
 
 ```
-You: "Build user management"
-
-Without Agent Team:
-Claude: *Generic authentication implementation*
-
-With Agent Team:
-├── Tech Lead: "I'll coordinate this complex feature for your project"
-├── Project Analyst: "Detected Django + React stack, assembling specialists"
-├── Backend Expert: "Implementing authentication with Django patterns"
-├── API Architect: "Designing RESTful resources with validation"
-├── Frontend Dev: "Building React components with modern patterns"
-└── Database Expert: "Optimizing queries and relationships"
-
-Result: Production-ready implementation tailored to your stack
+┌─────────────────────────────────────────────────────────────────────┐
+│                    MARKET INTELLIGENCE HUB                          │
+│                  (Orchestration & Coordination)                     │
+└─────────────────────────────────────────────────────────────────────┘
+                                    │
+      ┌─────────────┬───────────────┼───────────────┬─────────────┐
+      │             │               │               │             │
+┌─────▼──────┐ ┌───▼────────┐ ┌───▼────────┐ ┌───▼────────┐ ┌───▼────────┐
+│    Core    │ │  Sector    │ │    Data    │ │  Research  │ │  Reports   │
+│ Analysis   │ │ Analysts   │ │ Scientists │ │ Analysts   │ │   Team     │
+└────────────┘ └────────────┘ └────────────┘ └────────────┘ └────────────┘
 ```
 
-## ⚠️ Important Notice
+## 📁 Project Structure
 
-**This project is experimental and token-intensive.** I'm actively testing these agents with Claude Max subscription ($200/month) - expect high token consumption during complex workflows. Use with caution and monitor your usage.
+```
+agents/
+├── orchestrators/    # Market intelligence coordinators
+├── core/            # Fundamental analysis capabilities
+├── analysis/        # Specialized sector analysts
+├── data/           # Data gathering and processing
+└── reports/        # Research output and visualization
 
-## 🚀 Quick Start (2 Minutes)
+docs/               # Analysis methodologies and frameworks
+examples/          # Sample research reports and analyses
+templates/         # Report templates and data formats
+```
 
-### 1. Install the Agents
+## 🚀 Quick Start
+
+### Basic Market Analysis Workflow
+
 ```bash
-git clone https://github.com/vijaythecoder/awesome-claude-agents.git
-cp -r awesome-claude-agents/agents ~/.claude/
+# 1. Start with the Market Intelligence Director
+Use: market-intelligence-director
+
+# 2. The workflow typically follows:
+Research Planning → Data Collection → Analysis → Insights → Reporting
 ```
 
-### 2. Configure for Your Project
-Navigate to your project directory and run:
+### Example: Market Entry Analysis
 
-```bash
-claude "Use team-configurator to set up my AI development team"
+```
+User: "Analyze the potential for our SaaS product in the European market"
+
+Market Intelligence Director coordinates:
+1. Market Researcher → Market sizing and opportunity assessment
+2. Competitive Analyst → Competitive landscape mapping
+3. Economic Analyst → Economic indicators and trends
+4. Regulatory Analyst → Compliance and regulatory requirements
+5. Report Writer → Comprehensive market entry report
 ```
 
-### 3. Start Building
-```bash
-claude "Build a complete user authentication system"
+## 🤖 Agent Specialists
+
+### 🎯 Intelligence Command
+- **Market Intelligence Director**: Master coordinator for all analysis projects
+- **Research Project Manager**: Manages complex research initiatives
+- **Data Strategy Director**: Oversees data collection and quality
+
+### 📊 Core Analysis Team
+- **Market Researcher**: Market sizing, trends, and opportunity analysis
+- **Competitive Analyst**: Competitor intelligence and positioning
+- **Economic Analyst**: Macroeconomic trends and indicators
+- **Industry Analyst**: Sector-specific expertise and insights
+
+### 🔬 Specialized Analysts
+- **Technology Sector Analyst**: Software, hardware, and digital trends
+- **Financial Markets Analyst**: Banking, fintech, and investment markets
+- **Healthcare Analyst**: Medical devices, pharma, and health tech
+- **Consumer Markets Analyst**: Retail, e-commerce, and consumer behavior
+- **Energy & Commodities Analyst**: Oil, gas, renewables, and commodities
+
+### 📈 Data & Research
+- **Data Analyst**: Statistical analysis and data modeling
+- **Sentiment Analyst**: News sentiment and social media analysis
+- **Survey Researcher**: Primary research and data collection
+- **Regulatory Analyst**: Policy changes and compliance impact
+
+### 📋 Output Team
+- **Report Writer**: Research reports and executive summaries
+- **Data Visualizer**: Charts, graphs, and interactive dashboards
+- **Presentation Designer**: Pitch decks and client presentations
+
+## 📋 Key Capabilities
+
+### Market Intelligence
+- ✅ Market sizing and growth projections
+- ✅ Competitive landscape mapping
+- ✅ Industry trend analysis
+- ✅ Customer behavior insights
+- ✅ Pricing analysis
+- ✅ Market entry strategies
+- ✅ Risk assessment frameworks
+
+### Data Sources & Tools
+- **Public Data**: Government statistics, industry reports, SEC filings
+- **Commercial Data**: Bloomberg, Thomson Reuters, Factset
+- **Alternative Data**: Social media, satellite imagery, web scraping
+- **Primary Research**: Surveys, interviews, focus groups
+- **Real-time Feeds**: News APIs, market data, social sentiment
+
+### Analysis Methodologies
+- Porter's Five Forces analysis
+- SWOT and PEST analysis
+- Market basket analysis
+- Cohort and trend analysis
+- Regression and forecasting models
+- Monte Carlo simulations
+- Scenario planning
+
+## 🔧 Workflow Examples
+
+### Market Entry Analysis
+```
+1. Market Opportunity Assessment (Market Researcher)
+2. Competitive Landscape Mapping (Competitive Analyst)
+3. Economic Environment Analysis (Economic Analyst)
+4. Regulatory Review (Regulatory Analyst)
+5. Financial Projections (Data Analyst)
+6. Risk Assessment (Industry Analyst)
+7. Strategic Recommendations (Report Writer)
 ```
 
-Your AI team will automatically use the right specialists for your tech stack!
+### Investment Due Diligence
+```
+Week 1: Initial Screening
+- Company overview and business model
+- Financial performance analysis
+- Management team assessment
 
-## 🎯 How Auto-Configuration Works
+Week 2: Market Analysis
+- Industry dynamics and trends
+- Competitive positioning
+- Market opportunity sizing
 
-The team-configurator agent is your AI team setup expert. When invoked, it:
+Week 3: Deep Dive Analysis
+- Customer interviews
+- Supplier analysis
+- Technology assessment
+- Risk evaluation
 
-1. **Checks Existing Setup** - Looks for CLAUDE.md and preserves your customizations
-2. **Analyzes Your Stack** - Uses project-analyst to detect frameworks and patterns
-3. **Scans Available Agents** - Discovers all agents in ~/.claude/agents/
-4. **Creates Smart Mappings** - Routes tasks to the perfect specialist
-5. **Updates CLAUDE.md** - Saves configuration without removing existing content
-
-### Three-Phase Orchestration
-
-Your Tech Lead coordinates work through:
-- **Research Phase** - Multiple specialists gather information in parallel
-- **Planning Phase** - Creates tasks with TodoWrite, identifying dependencies
-- **Execution Phase** - Agents work together, sharing context efficiently
-
-Example output for a Django + React project:
-```markdown
-✅ Project Optimization Complete!
-
-Detected Stack:
-- Backend: Django 4.2 (Python)
-- Frontend: React 18 with TypeScript
-- Database: PostgreSQL
-
-Configured Specialists:
-- API: @django-api-developer
-- Backend: @django-backend-expert
-- Frontend: @react-component-architect
-- Database: @django-orm-expert
-
-Your AI development team is ready!
+Week 4: Investment Thesis
+- Valuation analysis
+- Scenario modeling
+- Investment recommendation
 ```
 
-## 👥 Meet Your AI Development Team
+## 🎓 Analysis Frameworks
 
-### 🎭 Orchestrators (3 agents)
-- **[Tech Lead Orchestrator](agents/orchestrators/tech-lead-orchestrator.md)** - Coordinates complex projects through three-phase workflow
-- **[Project Analyst](agents/orchestrators/project-analyst.md)** - Detects your tech stack and enables smart routing
-- **[Team Configurator](agents/orchestrators/team-configurator.md)** - Sets up your perfect AI development team automatically
+### Market Sizing Methodology
+1. **Top-Down Approach**
+   - Total Addressable Market (TAM)
+   - Serviceable Addressable Market (SAM)
+   - Serviceable Obtainable Market (SOM)
 
-### 💼 Framework Specialists (15 agents)
-- **Laravel** - Backend Expert, API Architect, Eloquent Expert
-- **Django** - Backend Expert, API Developer, ORM Expert  
-- **Rails** - Backend Expert, API Developer, ActiveRecord Expert
-- **React** - Component Architect, State Manager, Next.js Expert
-- **Vue** - Component Architect, State Manager, Nuxt Expert
+2. **Bottom-Up Approach**
+   - Customer segment analysis
+   - Penetration rate assumptions
+   - Price point validation
+   - Usage pattern analysis
 
-### 🌐 Universal Experts (4 agents)
-- **[Backend Developer](agents/universal/backend-developer.md)** - Polyglot programmer for any backend
-- **[Frontend Developer](agents/universal/frontend-developer.md)** - Modern UI for any framework
-- **[API Architect](agents/universal/api-architect.md)** - RESTful and GraphQL design
-- **[Tailwind CSS Expert](agents/universal/tailwind-css-expert.md)** - Pixel-perfect responsive designs
+3. **Comparable Analysis**
+   - Similar market benchmarks
+   - Peer company analysis
+   - Historical precedents
 
-### 🔧 Core Team (4 agents)
-- **[Code Archaeologist](agents/core/code-archaeologist.md)** - Explores and documents any codebase
-- **[Code Reviewer](agents/core/code-reviewer.md)** - Ensures quality and best practices
-- **[Performance Optimizer](agents/core/performance-optimizer.md)** - Makes everything blazing fast
-- **[Documentation Specialist](agents/core/documentation-specialist.md)** - Creates clear, comprehensive documentation
+### Competitive Intelligence Framework
+1. **Direct Competitors**
+   - Market share analysis
+   - Product feature comparison
+   - Pricing strategies
+   - Go-to-market approaches
 
-**Total: 26 specialized agents** working together to build your projects!
+2. **Indirect Competitors**
+   - Alternative solutions
+   - Substitute products
+   - Adjacent markets
 
-[Browse all agents →](agents/)
+3. **Competitive Dynamics**
+   - Barrier to entry analysis
+   - Switching costs
+   - Network effects
+   - Regulatory moats
 
-## 🎬 Real-World Examples
+## 📊 Standard Deliverables
 
-### E-commerce Shopping Cart
-```
-You: "Add a shopping cart to my online store where users can add products, 
-update quantities, and see the total price with tax calculation"
+### Executive Summary Reports
+- Key findings and insights
+- Strategic recommendations
+- Risk factors and mitigation
+- Implementation roadmap
 
-Tech Lead orchestrates:
-→ Research: 
-  • Project Analyst detects Laravel + Vue.js stack
-  • Code Archaeologist examines existing product/user models
-  • API Architect reviews current endpoint patterns
-  
-→ Planning: Creates tasks for cart schema, API endpoints, UI components
-  
-→ Execution:
-  • Laravel Backend Expert creates Cart model and relationships
-  • Laravel API Architect builds RESTful cart endpoints
-  • Vue Component Architect implements reactive cart sidebar
-  • Backend Developer integrates tax calculation API
+### Market Analysis Reports
+- Market size and growth projections
+- Customer segmentation analysis
+- Competitive landscape
+- Industry trends and drivers
 
-Result: Working cart with persistent storage, guest checkout support, 
-        and automatic tax calculation based on user location
-```
+### Investment Research
+- Company analysis and valuation
+- Industry outlook and positioning
+- Risk-return assessment
+- Investment recommendation
 
-### User Authentication System
-```
-You: "I need users to sign up with email verification, login with remember me 
-option, and reset forgotten passwords"
+### Data Dashboards
+- Real-time market metrics
+- Performance tracking
+- Trend visualization  
+- Alert notifications
 
-Tech Lead orchestrates:
-→ Research:
-  • Project Analyst identifies Django + React setup
-  • Code Reviewer checks security requirements
-  • Django Backend Expert reviews existing User model
-  
-→ Planning: User model extension, JWT tokens, email templates, auth forms
-  
-→ Execution:
-  • Django Backend Expert implements registration with email verification
-  • Django API Developer creates secure auth endpoints
-  • React Component Architect builds responsive login/signup forms
-  • Performance Optimizer adds rate limiting and caching
+## 🔍 Research Specializations
 
-Result: Complete auth system with JWT tokens, secure password hashing,
-        email verification, and forgot password flow
-```
+### Technology Markets
+- Software and SaaS trends
+- Hardware and semiconductor cycles
+- Emerging technology adoption
+- Digital transformation impacts
 
-### Analytics Dashboard
-```
-You: "Show me daily active users, revenue trends for last 30 days, and 
-top-selling products in a dashboard"
+### Financial Services
+- Fintech disruption analysis
+- Banking sector trends
+- Investment market dynamics
+- Regulatory impact assessment
 
-Tech Lead orchestrates:
-→ Research:
-  • Project Analyst detects Rails + React with PostgreSQL
-  • Performance Optimizer profiles current query performance
-  • Rails Backend Expert identifies data sources
-  
-→ Planning: Aggregation queries, caching strategy, chart components
-  
-→ Execution:
-  • Rails ActiveRecord Expert writes optimized analytics queries
-  • Performance Optimizer implements Redis caching layer
-  • React Component Architect builds interactive Chart.js visualizations
-  • Rails API Developer creates efficient data endpoints
+### Healthcare & Life Sciences
+- Pharmaceutical pipeline analysis
+- Medical device innovation
+- Healthcare technology trends
+- Regulatory approval processes
 
-Result: Real-time dashboard with sub-second load times, export functionality,
-        and mobile-responsive design
-```
+### Consumer & Retail
+- E-commerce growth patterns
+- Consumer behavior shifts
+- Brand performance analysis
+- Retail channel evolution
 
-## 🔥 Why Teams Beat Solo AI
+### Energy & Sustainability
+- Renewable energy adoption
+- Oil and gas market dynamics
+- Carbon credit markets
+- ESG investment trends
 
-- **Specialized Expertise**: Each agent masters their domain with deep, current knowledge
-- **Real Collaboration**: Agents coordinate seamlessly, sharing context and handing off tasks
-- **Tailored Solutions**: Get code that matches your exact stack and follows its best practices
-- **Parallel Execution**: Multiple specialists work simultaneously for faster delivery
+## 📈 Performance Standards
 
-## 📈 The Impact
+- Research accuracy: >90% factual verification
+- Report delivery: Within agreed timelines
+- Data freshness: <24 hours for market data
+- Client satisfaction: >4.5/5 rating
+- Methodology transparency: Fully documented
+- Insight actionability: Clear recommendations
 
-- **Ship Faster** - Complete features in minutes, not days
-- **Better Code Quality** - Every line follows best practices
-- **Learn As You Code** - See how experts approach problems
-- **Scale Confidently** - Architecture designed for growth
+## 🔗 Integration Capabilities
 
-## 📚 Learn More
+- **CRM Systems**: Salesforce, HubSpot integration
+- **Business Intelligence**: Tableau, Power BI connectors
+- **Data Platforms**: Snowflake, Databricks compatibility
+- **Communication**: Slack, Teams notifications
+- **Document Management**: SharePoint, Google Workspace
 
-- [How Agent Teams Collaborate](docs/agent-team.md) - See the magic behind team coordination
-- [Creating Custom Agents](docs/creating-agents.md) - Build specialists for your needs
-- [Architecture Guide](docs/architecture.md) - Technical deep dive
-- [Best Practices](docs/best-practices.md) - Get the most from your AI team
+## 📚 Use Cases
 
-## 💬 Join The Community
+Perfect for:
+- **Investment Firms**: Due diligence and market research
+- **Consulting Companies**: Client project support
+- **Corporations**: Strategic planning and competitive intelligence
+- **Startups**: Market validation and competitor analysis
+- **Private Equity**: Investment screening and portfolio company support
+- **Government**: Policy impact analysis and economic research
 
-- ⭐ **Star this repo** to show support
-- 🐛 [Report issues](https://github.com/vijaythecoder/awesome-claude-agents/issues)
-- 💡 [Share ideas](https://github.com/vijaythecoder/awesome-claude-agents/discussions)
-- 🎉 [Success stories](https://github.com/vijaythecoder/awesome-claude-agents/discussions/categories/show-and-tell)
+## 📄 Quality Standards
+
+- All research follows documented methodologies
+- Sources are verified and cited
+- Data is cross-validated from multiple sources
+- Analysis includes confidence intervals and limitations
+- Reports undergo peer review process
+- Client feedback incorporated for continuous improvement
 
 ## 📄 License
 
-MIT License - Use freely in your projects!
+MIT License - see [LICENSE](LICENSE) file for details
 
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=vijaythecoder/awesome-claude-agents&type=Date)](https://www.star-history.com/#vijaythecoder/awesome-claude-agents&Date)
 ---
 
-<p align="center">
-  <strong>Transform Claude Code into an AI development team that ships production-ready features</strong><br>
-  <em>Simple setup. Powerful results. Just describe and build.</em>
-</p>
-
-<p align="center">
-  <a href="https://github.com/vijaythecoder/awesome-claude-agents">GitHub</a> •
-  <a href="docs/architecture.md">Documentation</a> •
-  <a href="https://github.com/vijaythecoder/awesome-claude-agents/discussions">Community</a>
-</p>
+**Built with 📊 by the Market Analysis Agent Team**
