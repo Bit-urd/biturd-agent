@@ -1,147 +1,173 @@
-# Architecture - Technical Implementation
+# Market Analysis Agent Team Architecture
 
-## System Reality
+## System Overview
 
-Sub-agents cannot invoke other sub-agents. Main Claude agent coordinates everything through sequential delegation.
+The Market Analysis Agent Team is designed to analyze trends, discover opportunities, and provide strategic insights for business development. The system follows a hierarchical orchestration pattern where the main Claude agent coordinates specialized sub-agents.
 
 ## Agent Hierarchy
 
 ```
-agents/
-├── orchestrators/     # Analysis and routing only
-├── core/             # Cross-cutting utilities  
-├── universal/        # Framework-agnostic fallbacks
-└── specialized/      # Framework-specific experts
+market-analysis-agents/
+├── agents/
+│   ├── orchestrators/           # Workflow coordination
+│   │   ├── market-intelligence-orchestrator.md
+│   │   └── trend-routing-analyst.md
+│   ├── core/                   # Analysis specialists
+│   │   ├── heat-analyst.md
+│   │   ├── demand-analyst.md
+│   │   ├── market-analyst.md
+│   │   └── data-analyst.md
+│   ├── specialized/            # Platform specialists
+│   │   └── platform-analyzers/
+│   │       ├── weibo-trend-analyzer.md
+│   │       ├── xiaohongshu-analyst.md
+│   │       ├── zhihu-insight-extractor.md
+│   │       └── multi-platform-aggregator.md
+│   └── opportunity/            # Business strategy
+│       ├── opportunity-evaluator.md
+│       ├── product-strategist.md
+│       ├── operations-advisor.md
+│       ├── tech-feasibility-analyst.md
+│       └── monetization-strategist.md
+├── docs/
+├── examples/
+└── CLAUDE.md
 ```
 
 ## Orchestration Flow
 
-### 1. Tech-Lead Analysis
-Main agent invokes `tech-lead-orchestrator` for complex tasks:
+### 1. Request Analysis
+Main Claude agent receives user request and determines complexity:
+- Simple queries → Direct to specialized agent
+- Complex analysis → Route through orchestrator
 
-```
-Input: User request
-Output: Agent routing map with specific agents to use
-```
-
-### 2. Agent Routing Protocol
-Tech-lead returns structured routing:
-
-```markdown
-## Agent Routing Map
-Task 1: Database Design
-- PRIMARY AGENT: django-orm-expert
-- REASON: Django detected
-
-## Available Agents
-- project-analyst
-- django-orm-expert  
-- django-api-developer
-```
+### 2. Orchestrator Coordination
+- **market-intelligence-orchestrator**: Comprehensive market analysis
+- **trend-routing-analyst**: Platform-specific trend analysis
 
 ### 3. Sequential Execution
-Main agent uses ONLY agents from routing map:
-
+Main agent follows orchestrator's routing map:
 ```
-Main Agent:
-1. Invokes django-orm-expert → Gets structured findings
-2. Extracts context from return
-3. Invokes django-api-developer with filtered context
-4. Coordinates until completion
+User Request → Orchestrator → Agent Map → Sequential Execution → Synthesis
 ```
 
-## Communication Pattern
+## Agent Categories
 
-**No Direct Agent Communication**
-- Agent A cannot call Agent B
-- All coordination through main Claude agent
-- Agents return structured findings for parsing
+### Orchestrators
+**Purpose**: Analyze requirements and create execution plans
+- Coordinate complex multi-step workflows
+- Route to appropriate specialists
+- Ensure comprehensive coverage
 
-**Example Agent Return:**
+### Core Analysts
+**Purpose**: Fundamental analysis capabilities
+- **heat-analyst**: Trend intensity and viral patterns
+- **demand-analyst**: Market needs and user pain points
+- **market-analyst**: Competitive landscape and opportunities
+- **data-analyst**: Statistical analysis and insights
+
+### Platform Specialists
+**Purpose**: Extract insights from specific platforms
+- **weibo-trend-analyzer**: Real-time trends and sentiment
+- **xiaohongshu-analyst**: Product discovery and lifestyle trends
+- **zhihu-insight-extractor**: Professional insights and knowledge
+- **multi-platform-aggregator**: Cross-platform synthesis
+
+### Opportunity Agents
+**Purpose**: Transform insights into business strategies
+- **opportunity-evaluator**: Viability and success probability
+- **product-strategist**: Product concepts and roadmaps
+- **operations-advisor**: Operational strategy and scaling
+- **tech-feasibility-analyst**: Technical requirements and complexity
+- **monetization-strategist**: Revenue models and pricing
+
+## Communication Protocol
+
+### Agent Return Format
+Each agent returns structured findings:
 ```markdown
-## Task Completed: Database Schema
-- Models created: User, Product, Order
-- Relationships defined
-- Next specialist needs: These model definitions for API
+## Analysis Complete: [Task Name]
+### Key Findings
+- Finding 1
+- Finding 2
+
+### Next Steps
+- What the next specialist needs
+- Recommended actions
 ```
 
-## Project Detection
+### Context Passing
+Main agent extracts relevant information and passes filtered context to next agent in sequence.
 
-`project-analyst` examines files:
-- `composer.json` → Laravel routing
-- `requirements.txt` → Django routing  
-- `package.json` → React/Vue routing
-- Returns technology context for routing decisions
+## Workflow Examples
 
-## Agent Selection Logic
-
-### Framework-Specific Routing
+### Example 1: Simple Trend Check
 ```
-Laravel Project:
-- API tasks → laravel-eloquent-expert
-- Backend → laravel-backend-expert
-
-Django Project:  
-- API tasks → django-api-developer
-- ORM → django-orm-expert
+User: "What's trending on Xiaohongshu in beauty today?"
+Flow: xiaohongshu-analyst → heat-analyst
 ```
 
-### Fallback Chain
+### Example 2: Comprehensive Opportunity Analysis
 ```
-No Django specialist available → django-backend-expert → backend-developer
-```
-
-## Tool Access
-
-**Orchestrators:**
-- Read, Grep, TodoWrite for analysis
-
-**Specialists:**  
-- Read, Write, Edit, Bash for implementation
-
-**Core Agents:**
-- Read, Grep, Glob for analysis tasks
-
-## Actual Workflow Example
-
-### User: "Build user authentication"
-
-**Step 1:** Main agent invokes tech-lead-orchestrator
-```
-Returns: Use project-analyst → django-backend-expert → code-reviewer
+User: "Analyze the business opportunity for sustainable packaging"
+Flow: market-intelligence-orchestrator → 
+      multi-platform-aggregator → 
+      demand-analyst → 
+      market-analyst → 
+      opportunity-evaluator → 
+      product-strategist
 ```
 
-**Step 2:** Main agent executes sequentially
+### Example 3: Cross-Platform Comparison
 ```
-1. project-analyst → "Django 4.x detected"
-2. django-backend-expert → "Auth models created"  
-3. code-reviewer → "Security audit complete"
-```
-
-**Step 3:** Main agent coordinates handoffs
-```
-Passes Django context from analyst to backend expert
-Passes implementation details to reviewer
+User: "Compare AI discussions across Weibo and Zhihu"
+Flow: trend-routing-analyst → 
+      weibo-trend-analyzer + zhihu-insight-extractor → 
+      multi-platform-aggregator → 
+      data-analyst
 ```
 
-## Key Constraints
+## Quality Assurance
 
-- **No Agent-to-Agent Calls**: Everything routes through main agent
-- **Sequential Only**: No parallel agent execution
-- **Structured Returns**: Agents must return parseable findings
-- **Strict Routing**: Use only tech-lead recommended agents
+### Data Validation
+- Cross-platform verification
+- Source authenticity checks
+- Trend validation across multiple signals
 
-## Extension Pattern
+### Analysis Depth
+- Surface: Basic trend identification
+- Standard: Pattern analysis and insights
+- Deep: Comprehensive opportunity assessment
 
-**Adding New Agent:**
-1. Create agent markdown file
-2. Add to tech-lead's routing logic  
+### Output Quality
+- Actionable insights
+- Data-backed conclusions
+- Risk assessment
+- Implementation guidance
+
+## Extensibility
+
+### Adding New Agents
+1. Create agent markdown file in appropriate category
+2. Update orchestrator routing logic
 3. Define structured return format
-4. Test through main agent coordination
+4. Test integration with existing workflow
 
-## Performance Notes
+### Platform Expansion
+- New platform analyzers follow same pattern
+- Update multi-platform-aggregator for new sources
+- Ensure consistent data normalization
 
-- Context passed between agents via main agent memory
-- Project analysis cached per session
-- Agent selection optimized by routing map
-- No persistent agent state between invocations
+## Performance Optimization
+
+- Cache frequently accessed trend data
+- Batch similar analysis requests
+- Prioritize high-impact insights
+- Use parallel analysis where possible
+
+## Success Metrics
+
+- Insight accuracy and relevance
+- Time to actionable intelligence
+- User adoption of recommendations
+- Business outcomes from strategies
