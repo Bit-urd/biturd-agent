@@ -1,0 +1,62 @@
+{
+  "name": "基础测试工作流",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "手动触发",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [100, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.github.com/repos/microsoft/vscode",
+        "options": {}
+      },
+      "id": "test-http",
+      "name": "测试HTTP请求",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [300, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 简单的数据处理\nconst data = $json;\nreturn [{\n  json: {\n    name: data.name || '测试项目',\n    stars: data.stargazers_count || 0,\n    language: data.language || '未知',\n    processed_at: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "process-data",
+      "name": "处理数据",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {
+    "手动触发": {
+      "main": [
+        [
+          {
+            "node": "测试HTTP请求",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "测试HTTP请求": {
+      "main": [
+        [
+          {
+            "node": "处理数据",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

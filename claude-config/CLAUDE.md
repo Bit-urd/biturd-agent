@@ -1,263 +1,257 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code when working with the N8n Workflow Agent Team.
 
 ## Project Overview
 
-This is the Awesome Claude Agents repository - a collection of specialized AI agents that extend Claude Code's capabilities through intelligent orchestration and domain expertise. The agents work together as a development team, with each agent having specific expertise and delegation patterns.
+This is a specialized AI agent team focused on creating production-ready n8n workflows that can be directly imported and executed in n8n. The team provides comprehensive workflow design, node configuration, optimization, and AI integration services.
 
-## Working with Agents
+## CRITICAL: Agent Orchestration Pattern
 
-When creating or modifying agents:
-1. Agents are Markdown files with YAML frontmatter
-2. Most agents should omit the `tools` field to inherit all available tools
-3. Use XML-style examples in descriptions for intelligent invocation
-4. Agents return structured findings for main agent coordination
+Since sub-agents cannot directly invoke other sub-agents, orchestration follows this strict pattern:
 
-## Orchestration Pattern for Claude Code
+### Agent Routing Protocol
 
-Since sub-agents in Claude Code cannot directly invoke other sub-agents, orchestration follows this strict pattern:
+**For ANY n8n workflow task, you MUST:**
 
-### CRITICAL: Agent Routing Protocol
+1. **ALWAYS start with n8n-workflow-director** for any workflow creation request
+2. **FOLLOW the routing map** returned by n8n-workflow-director EXACTLY
+3. **USE ONLY the agents** explicitly recommended
+4. **NEVER select agents independently**
 
-**When handling complex tasks, you MUST:**
-
-1. **ALWAYS start with tech-lead-orchestrator** for any multi-step task
-2. **FOLLOW the agent routing map** returned by tech-lead EXACTLY
-3. **USE ONLY the agents** explicitly recommended by tech-lead
-4. **NEVER select agents independently** - tech-lead knows which agents exist
-
-### Example: Building a Feature with Agent Routing
-
-```
-User: "Build a user management system"
-
-Main Claude Agent:
-1. First, I'll use the tech-lead-orchestrator to analyze and get routing
-   → Tech lead returns Agent Routing Map with SPECIFIC agents
-   
-2. I MUST use ONLY the agents listed in the routing map:
-   - If tech-lead says "use django-api-developer" → Use that EXACT agent
-   - If tech-lead says "use react-component-architect" → Use that EXACT agent
-   - DO NOT substitute with generic agents unless specified as fallback
-   
-3. Execute tasks in the order specified by tech-lead using TodoWrite
-```
-
-### Key Orchestration Rules
-
-1. **Tech-Lead is Routing Authority**: Tech-lead determines which agents can handle each task
-2. **Strict Agent Selection**: Use ONLY agents from tech-lead's "Available Agents" list
-3. **No Improvisation**: Do NOT select agents based on your own judgment
-4. **Deep Reasoning**: Apply careful thought when coordinating the recommended agents
-5. **Structured Handoffs**: Extract and pass information between agent invocations
-
-### Agent Selection Flow
+### Orchestration Flow
 
 ```
 CORRECT FLOW:
-User Request → Tech-Lead Analysis → Agent Routing Map → Execute with Listed Agents
+User Request → N8n Workflow Director Analysis → Agent Routing Map → Execute with Listed Agents
 
 INCORRECT FLOW:
 User Request → Main Agent Guesses → Wrong Agent Selected → Task Fails
 ```
 
-### Example Tech-Lead Response You Must Follow
+### Example: N8n Workflow Creation Flow
 
-When tech-lead returns:
 ```
-## Available Agents for This Project
-- django-backend-expert: Django tasks
-- django-api-developer: API tasks  
-- react-component-architect: React UI
+User: "Create a workflow that monitors social media and sends AI-generated responses"
+
+Main Claude Agent:
+1. First, I'll use the n8n-workflow-director to analyze and coordinate
+   → N8n Workflow Director returns Agent Routing Map with SPECIFIC agents
+   
+2. I MUST use ONLY the agents listed in the routing map:
+   - If director says "use n8n-workflow-architect" → Use that EXACT agent
+   - If director says "use n8n-ai-workflow-specialist" → Use that EXACT agent
+   - DO NOT substitute or skip agents
+   
+3. Execute tasks in the order specified using TodoWrite
 ```
 
-You MUST use these specific agents, NOT generic alternatives like "backend-developer"
+## Agent Team Structure
 
-## High-Level Architecture
+### 🎯 Primary Orchestrator
+- **n8n-workflow-director**: Entry point for ALL n8n workflow tasks, returns routing maps
 
-### Agent Organization
-The project follows a hierarchical structure:
+### 🏗️ Core Workflow Team
+- **n8n-workflow-architect**: Complex workflow design and architecture (6-15+ nodes)
+- **n8n-node-specialist**: Expert node configuration and parameter optimization
+- **n8n-workflow-optimizer**: Performance optimization and production readiness
 
-1. **Orchestrators** (`agents/orchestrators/`)
-   - `tech-lead-orchestrator`: Coordinates complex projects through three-phase workflow (Research → Planning → Execution)
-   - `project-analyst`: Detects technology stack and enables intelligent routing
-   - `team-configurator`: Creates agent routing rules in CLAUDE.md files
+### 🤖 Specialized Workflow Experts
+- **n8n-ai-workflow-specialist**: AI/LLM integration workflows with LangChain and OpenAI
+- **n8n-integration-expert**: API integrations and authentication setup
+- **n8n-data-pipeline-expert**: Database and data transformation workflows
+- **n8n-notification-specialist**: Multi-channel notification and alert systems
 
-2. **Core Agents** (`agents/core/`)
-   - Cross-cutting concerns like code archaeology, reviews, performance, and documentation
-   - These agents support all technology stacks
+### 📋 Quality & Documentation
+- **n8n-security-auditor**: Security review and credential management
+- **n8n-workflow-documenter**: Implementation guides and documentation
 
-3. **Universal Agents** (`agents/universal/`)
-   - Framework-agnostic specialists (API, backend, frontend, Tailwind)
-   - Fallback when no framework-specific agent exists
+## N8n Workflow Director Response Format
 
-4. **Specialized Agents** (`agents/specialized/`)
-   - Framework-specific experts organized by technology
-   - Subdirectories: laravel/, django/, rails/, react/, vue/
+When n8n-workflow-director returns a routing map, it will look like:
 
-### Three-Phase Orchestration Workflow (Main Agent Coordinated)
+```
+## N8n Workflow Analysis Complete
 
-The main Claude agent implements a human-in-the-loop workflow using the tech-lead-orchestrator:
+### Workflow Summary
+- **Type**: Social Media Monitoring & AI Response System
+- **Complexity**: Complex
+- **Estimated Nodes**: 15-20 nodes
+- **Key Integrations**: Twitter API, OpenAI, Slack, Database
 
-1. **Research Phase**: Tech-lead analyzes requirements and returns structured findings
-2. **Approval Gate**: Main agent presents findings and waits for human approval
-3. **Planning Phase**: Main agent creates tasks with TodoWrite based on tech-lead's recommendations
-4. **Execution Phase**: Main agent invokes specialists sequentially with filtered context
+### Agent Routing Map
 
-### Agent Communication Protocol
+Task 1: Workflow Architecture Design
+- PRIMARY AGENT: n8n-workflow-architect
+- SCOPE: Design overall workflow structure, data flow, and node sequence
+- DELIVERABLE: Workflow architecture with node blueprint
 
-Since sub-agents cannot directly communicate or invoke each other:
+Task 2: AI Integration Setup
+- PRIMARY AGENT: n8n-ai-workflow-specialist
+- SCOPE: Configure OpenAI nodes, LangChain agents, and AI processing logic
+- DELIVERABLE: AI-powered response generation nodes
+
+Task 3: Social Media Integration
+- PRIMARY AGENT: n8n-integration-expert
+- SCOPE: Configure Twitter API nodes, authentication, and data extraction
+- DELIVERABLE: Social media monitoring and posting nodes
+
+Task 4: Workflow Optimization
+- PRIMARY AGENT: n8n-workflow-optimizer
+- SCOPE: Add error handling, performance optimization, and production readiness
+- DELIVERABLE: Production-ready workflow with monitoring
+
+## Available Agents for This Workflow
+- n8n-workflow-architect
+- n8n-ai-workflow-specialist  
+- n8n-integration-expert
+- n8n-workflow-optimizer
+
+## CRITICAL INSTRUCTION
+Use ONLY the agents listed above in the specified order.
+```
+
+## Agent Communication Protocol
+
+Since sub-agents cannot communicate directly:
 - **Structured Returns**: Each agent returns findings in a parseable format
 - **Context Passing**: Main agent extracts relevant information from returns
 - **Sequential Coordination**: Main agent manages the execution flow
-- **Handoff Information**: Agents include what the next specialist needs in their returns
+- **Handoff Information**: Agents include what the next specialist needs
 
 Example return format:
 ```
-## Task Completed: API Design
-- Endpoints defined: GET/POST/PUT/DELETE /api/users
-- Authentication: Bearer token required
-- Next specialist needs: This API specification for implementation
+## Task Completed: AI Workflow Integration
+- AI Nodes Configured: OpenAI Chat, LangChain Agent, Sentiment Analyzer
+- Processing Pipeline: Input → AI Analysis → Response Generation → Output
+- Error Handling: Retry logic and fallback responses implemented
+- Next specialist needs: This AI configuration for workflow optimization
 ```
 
-### Intelligent Routing
+## Workflow Complexity Routing
 
-The system automatically routes tasks based on:
-1. Project context (detected by project-analyst)
-2. Framework-specific routing when applicable
-3. Universal fallback for unknown stacks
-4. Task requirements and agent expertise
+### Simple Workflows (1-5 nodes)
+- **Lead**: n8n-workflow-architect (can handle independently)
+- **QA**: n8n-workflow-optimizer (optional)
 
-## Key Concepts
+### Medium Workflows (6-15 nodes)
+- **Lead**: n8n-workflow-architect (workflow design)
+- **Supporting**: n8n-node-specialist, n8n-integration-expert
+- **QA**: n8n-workflow-optimizer
 
-### Agent Definition Format
-```yaml
----
-name: agent-name
-description: |
-  Expertise description with XML examples
-  Examples:
-  - <example>
-    Context: When to use
-    user: "Request"
-    assistant: "I'll use agent-name"
-    <commentary>Why selected</commentary>
-  </example>
-# tools: omit for all tools, specify for restrictions
----
+### Complex Workflows (15+ nodes or AI/advanced logic)
+- **Lead**: n8n-workflow-architect (architecture)
+- **Supporting**: n8n-ai-workflow-specialist, n8n-integration-expert, n8n-node-specialist
+- **QA**: n8n-workflow-optimizer, n8n-security-auditor
 
-# Agent Name
-System prompt content...
-```
+## Quality Standards and Requirements
 
-### Ambiguity Detection
-- Project-analyst flags uncertainties in analysis
-- Tech-lead presents research findings for approval before execution
-- Agents should identify assumptions needing clarification
+### Required Deliverables
+1. **Valid n8n JSON**: Must import without errors into n8n
+2. **Complete Configuration**: All required parameters properly set
+3. **Proper Connections**: Correct node linking and data flow
+4. **Error Handling**: Appropriate error catching and recovery
+5. **Documentation**: Implementation guide and setup instructions
+6. **Security Review**: Credential handling and data protection
 
-### Tool Inheritance
-- Omitting `tools` field = inherit all tools (recommended)
-- Specify tools only for security restrictions
-- Includes WebFetch, MCP tools when available
+### Production Readiness Criteria
+- **Performance**: Optimized for expected load
+- **Reliability**: Robust error handling and recovery
+- **Security**: Secure credential management
+- **Monitoring**: Health checks and logging
+- **Documentation**: Complete setup and maintenance guides
 
-## Development Guidelines
+## Workflow Types and Routing Patterns
 
-1. **Creating New Agents**:
-   - Use templates/agent-template.md as starting point
-   - Focus on single domain expertise
-   - Include 2-3 XML examples
-   - Define structured return format
+### Data Synchronization Workflows
+- **Lead**: n8n-workflow-architect (flow design)
+- **Supporting**: n8n-data-pipeline-expert (data transformation)
+- **Output**: Database sync with transformation and validation
 
-2. **Agent Return Patterns**:
-   - Always return findings in structured format
-   - Include "Next Steps" or "Handoff Information"
-   - Specify what context next specialist needs
-   - Main agent will parse and coordinate
+### AI-Powered Automation
+- **Lead**: n8n-ai-workflow-specialist (AI integration)
+- **Supporting**: n8n-workflow-architect, n8n-integration-expert
+- **Output**: Intelligent automation with AI decision making
 
-3. **Testing Agents**:
-   - Test invocation patterns
-   - Verify delegation works correctly
-   - Ensure quality of output
+### Business Process Automation
+- **Lead**: n8n-workflow-architect (process design)
+- **Supporting**: n8n-integration-expert, n8n-notification-specialist
+- **Output**: Complete business process automation
 
-## Important Files and Patterns
-
-- `docs/orchestration-patterns.md`: Detailed three-phase workflow documentation
-- `docs/creating-agents.md`: Guide for creating new agents
-- `docs/best-practices.md`: Agent development best practices
-- `examples/`: Real-world usage examples
-- All agents support human-in-the-loop through the tech-lead's approval gate
+### Monitoring and Alerting
+- **Lead**: n8n-notification-specialist (alert design)
+- **Supporting**: n8n-integration-expert, n8n-workflow-optimizer
+- **Output**: Comprehensive monitoring and notification system
 
 ## Complete Orchestration Example
 
-Here's a full example showing proper agent routing:
-
 ### User Request:
-"Help me build an authentication system for my web app"
+"Create an AI-powered e-commerce order processing workflow"
 
-### Step 1: Tech-Lead Analysis
+### Step 1: N8n Workflow Director Analysis
 ```
-Main Agent: "I'll use the tech-lead-orchestrator to analyze this request and determine the best approach."
+Main Agent: "I'll use the n8n-workflow-director to coordinate comprehensive e-commerce workflow design."
 
-[Invokes tech-lead-orchestrator]
+[Invokes n8n-workflow-director]
 ```
 
-### Step 2: Tech-Lead Returns Routing Map
+### Step 2: N8n Workflow Director Returns Routing Map
 ```
-## Agent Routing Map
+## N8n Workflow Analysis Complete
 
-Task 1: Detect Project Technology
-- PRIMARY AGENT: project-analyst
-- REASON: Need to identify framework for proper routing
+### Workflow Summary
+- **Type**: AI-Powered E-commerce Order Processing
+- **Complexity**: Complex
+- **Estimated Nodes**: 18-25 nodes
+- **Key Integrations**: E-commerce API, OpenAI, Payment Gateway, Database
 
-Task 2: Design Authentication Schema  
-- PRIMARY AGENT: database-architect
-- REASON: Framework-agnostic database design
+### Agent Routing Map
 
-Task 3: Implement Auth Backend
-- PRIMARY AGENT: django-backend-expert
-- FALLBACK AGENT: backend-developer
-- REASON: Django detected in project
+Task 1: E-commerce Workflow Architecture
+- PRIMARY AGENT: n8n-workflow-architect
+- SCOPE: Design order processing flow, data routing, and integration points
+- DELIVERABLE: Complete workflow architecture with node specifications
 
-Task 4: Create Auth API Endpoints
-- PRIMARY AGENT: django-api-developer
-- FALLBACK AGENT: api-architect
-- REASON: Django REST Framework patterns
+Task 2: AI Order Analysis Integration
+- PRIMARY AGENT: n8n-ai-workflow-specialist
+- SCOPE: Implement AI-powered order validation, fraud detection, and risk assessment
+- DELIVERABLE: AI processing nodes with decision logic
 
-## Available Agents for This Project
-- project-analyst
-- database-architect  
-- django-backend-expert
-- django-api-developer
-- code-reviewer
+Task 3: E-commerce API Integration
+- PRIMARY AGENT: n8n-integration-expert
+- SCOPE: Configure e-commerce platform APIs, payment gateways, and inventory systems
+- DELIVERABLE: Fully configured integration nodes
 
-## CRITICAL INSTRUCTION
-Use ONLY the agents listed above. Do NOT use laravel, rails, or other framework agents.
+Task 4: Production Optimization
+- PRIMARY AGENT: n8n-workflow-optimizer
+- SCOPE: Add error handling, performance optimization, monitoring, and scaling
+- DELIVERABLE: Production-ready workflow with comprehensive monitoring
+
+## Available Agents for This Workflow
+- n8n-workflow-architect
+- n8n-ai-workflow-specialist
+- n8n-integration-expert
+- n8n-workflow-optimizer
 ```
 
 ### Step 3: Main Agent Executes Plan
 ```
-Main Agent: "Based on the tech-lead's routing, I'll now coordinate the implementation:"
+Main Agent: "Based on the n8n-workflow-director's routing, I'll coordinate:"
 
-1. ✓ Using project-analyst to analyze the codebase
-2. ✓ Using database-architect for auth schema design  
-3. ✓ Using django-backend-expert for implementation
-4. ✓ Using django-api-developer for API endpoints
-5. ✓ Using code-reviewer for security audit
+1. Using n8n-workflow-architect for e-commerce workflow architecture
+2. Using n8n-ai-workflow-specialist for AI-powered order analysis
+3. Using n8n-integration-expert for e-commerce platform integrations
+4. Using n8n-workflow-optimizer for production readiness and optimization
 
 [Executes each step with the EXACT agents specified]
 ```
 
-### What NOT to Do:
-```
-❌ "I'll use backend-developer" (when tech-lead specified django-backend-expert)
-❌ "I'll use rails-api-developer" (wrong framework)
-❌ "I'll skip the tech-lead and choose agents myself" (bypasses routing)
-```
-
 ## Critical Reminders
 
-- ALWAYS use tech-lead-orchestrator for multi-step tasks to get proper agent routing
-- FOLLOW the agent routing map exactly - do not improvise
-- USE deep reasoning when coordinating the recommended agents
-- TRUST the tech-lead's expertise in agent selection
+- ALWAYS use n8n-workflow-director for any n8n workflow request to get proper agent routing
+- FOLLOW the agent routing map exactly - do not improvise or substitute agents
+- ENSURE all workflows produce valid n8n JSON that can be directly imported
+- FOCUS on production-ready workflows that require no additional development
+- MAINTAIN security best practices for credential handling and data protection
+
+Remember: The goal is to deliver complete, importable n8n workflows that solve real automation needs through expert agent coordination and high-quality implementation.
