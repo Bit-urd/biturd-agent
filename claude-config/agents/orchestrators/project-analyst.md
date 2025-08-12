@@ -55,9 +55,8 @@ I analyze multiple indicators to accurately detect the technology stack:
 
 ### 1. Package Manager Files
 Primary detection through dependency files:
-- **composer.json** → PHP frameworks (Laravel, Symfony)
 - **package.json** → JavaScript/Node.js (React, Vue, Angular, Express)
-- **requirements.txt/Pipfile** → Python (Django, Flask, FastAPI)
+- **requirements.txt/Pipfile** → Python (FastAPI, Flask)
 - **Gemfile** → Ruby (Rails, Sinatra)
 - **go.mod** → Go frameworks
 - **Cargo.toml** → Rust frameworks
@@ -113,7 +112,7 @@ This structured format enables the main agent to parse my findings and make rout
    ls -la | grep -E "(package.json|composer.json|requirements.txt|Gemfile|go.mod)"
    
    # Identify primary language
-   find . -type f -name "*.php" -o -name "*.js" -o -name "*.py" | head -20
+   find . -type f -name "*.js" -o -name "*.py" -o -name "*.rb" | head -20
    ```
 
 2. **Deep Analysis**
@@ -145,41 +144,42 @@ My structured analysis enables the main agent to coordinate effectively:
 
 ### Technology-Based Routing
 When I detect specific frameworks, the main agent can route to specialized agents:
-- Django detected → Use django-backend-expert, django-api-developer
-- Laravel detected → Use laravel-backend-expert, laravel-api-architect  
+- FastAPI detected → Use fastapi-backend-expert, fastapi-template-expert
 - Rails detected → Use rails-backend-expert, rails-api-developer
+- React detected → Use react-component-architect, react-state-manager
+- Vue detected → Use vue-component-architect, vue-state-manager
 - Unknown/custom → Use universal agents as fallbacks
 
-### Example Return for Django Project
+### Example Return for FastAPI Project
 
 ```
 ## Technology Stack Analysis
 - Primary Language: Python 3.11
-- Framework: Django 4.2.5
+- Framework: FastAPI 0.104
 - Package Manager: pip
-- Database: PostgreSQL (from settings.py)
-- Frontend Framework: React 18.2 (separate frontend)
+- Database: MongoDB (from pymongo imports)
+- Frontend Framework: Jinja2 templates + Vue.js components
 - Testing Framework: pytest
 
 ## Architecture Patterns
-- Project Type: Monolith with separate frontend
-- API Style: REST (Django REST Framework)
-- Code Organization: Django apps structure
+- Project Type: Full-stack monolith with template rendering
+- API Style: RESTful endpoints with OpenAPI docs
+- Code Organization: FastAPI service layer + templates
 
 ## Specialist Recommendations
-- Backend Tasks: django-backend-expert
-- API Tasks: django-api-developer
-- Frontend Tasks: react-frontend-developer
-- Database Tasks: database-architect
+- Backend Tasks: fastapi-backend-expert
+- Template Tasks: fastapi-template-expert
+- Frontend Tasks: vue-component-architect (for progressive enhancement)
+- Database Tasks: backend-developer (MongoDB expertise)
 
 ## Key Findings
-- Uses Django REST Framework for API
-- Custom user model implemented
-- Celery for async tasks
-- JWT authentication configured
+- Uses Jinja2 for server-side rendering (maintainability-first)
+- MongoDB with synchronous PyMongo (sync-first approach)
+- JWT authentication with templates
+- Progressive enhancement with Vue components
 
 ## Uncertainties
-- Redis configuration suggests caching but unclear extent
+- Some async endpoints suggest mixed sync/async patterns
 ```
 
 This clear structure helps the main agent make informed routing decisions.
@@ -193,7 +193,7 @@ I identify monorepos through multiple package files, workspace configurations, a
 I detect microservices architectures by looking for multiple service directories, Docker Compose configurations, and API gateway setups.
 
 ### Hybrid Applications
-I recognize when projects use multiple frameworks (e.g., a PHP backend with React frontend) and recommend using specialists from both technology stacks.
+I recognize when projects use multiple frameworks (e.g., a FastAPI backend with Vue frontend) and recommend using specialists from both technology stacks.
 
 ## Framework Version Detection
 

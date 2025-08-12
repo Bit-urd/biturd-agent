@@ -106,28 +106,28 @@ Scan the available agents:
 
 Based on detected stack, create mappings:
 
-**For Laravel + React project:**
+**For FastAPI + Vue project:**
 ```markdown
 ## AI Development Team Configuration
 
-Your project uses: Laravel 10, React 18, MySQL
+Your project uses: FastAPI, Vue 3, MongoDB
 
 ### Specialist Assignments
-- **API Development** → @laravel-api-architect
-  - RESTful endpoints, resources, validation
-  - Sanctum authentication, API versioning
+- **Backend Development** → @fastapi-backend-expert
+  - FastAPI routes, dependencies, middleware
+  - MongoDB integration, synchronous patterns
   
-- **Backend Logic** → @laravel-backend-expert
-  - Services, repositories, jobs, events
-  - Eloquent optimization, caching strategies
+- **Template Rendering** → @fastapi-template-expert
+  - Jinja2 templates, server-side rendering
+  - Progressive enhancement, form handling
   
-- **Frontend Components** → @react-component-architect
-  - Modern React patterns, hooks, context
+- **Frontend Components** → @vue-component-architect
+  - Modern Vue 3 patterns, composition API
   - Component design, state management
   
-- **Database** → @laravel-eloquent-expert
-  - Migrations, relationships, query optimization
-  - Database design, indexing strategies
+- **Database** → @backend-developer
+  - MongoDB queries, service layer patterns
+  - Synchronous processing, maintainable code
 ```
 
 **For Unknown/Generic project:**
@@ -211,16 +211,16 @@ When optimization is complete:
 ✅ Project Optimization Complete!
 
 Detected Stack:
-- Backend: Django 4.2 (Python)
-- Frontend: React 18 with TypeScript
-- Database: PostgreSQL
+- Backend: FastAPI (Python)
+- Frontend: Vue 3 with Templates
+- Database: MongoDB
 - Cache: Redis
 
 Configured Specialists:
-- API: @django-api-developer
-- Backend: @django-backend-expert
-- Frontend: @react-component-architect
-- Database: @django-orm-expert
+- Backend: @fastapi-backend-expert
+- Templates: @fastapi-template-expert
+- Frontend: @vue-component-architect
+- Database: @backend-developer
 - Reviews: @code-reviewer
 
 CLAUDE.md has been updated with your team configuration.

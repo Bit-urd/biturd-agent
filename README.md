@@ -1,238 +1,228 @@
-# Awesome Claude Agents - AI Development Team 🚀
+# Claude Code Tools
 
-**Supercharge Claude Code with a team of specialized AI agents** that work together to build complete features, debug complex issues, and handle any technology stack with expert-level knowledge.
+这是一套通用的 Claude Code 工具集合，可以在任何项目中独立使用。
 
-## 🎯 The Problem & Solution
-
-While Claude Code is powerful, complex projects need specialized expertise. Generic AI responses often miss best practices, leading to suboptimal code.
-
-**Our solution:** A team of specialized AI agents that work together, each with deep expertise in their domain. Just like a real development team, but available 24/7.
-
-## 💡 See The Difference
+## 目录结构
 
 ```
-You: "Build user management"
-
-Without Agent Team:
-Claude: *Generic authentication implementation*
-
-With Agent Team:
-├── Tech Lead: "I'll coordinate this complex feature for your project"
-├── Project Analyst: "Detected Django + React stack, assembling specialists"
-├── Backend Expert: "Implementing authentication with Django patterns"
-├── API Architect: "Designing RESTful resources with validation"
-├── Frontend Dev: "Building React components with modern patterns"
-└── Database Expert: "Optimizing queries and relationships"
-
-Result: Production-ready implementation tailored to your stack
+claude-code-tools/
+├── README.md                 # 本文件
+├── CLAUDE.md                 # 开发规范和工作流程指导
+├── settings.json             # Claude Code 配置文件示例
+├── hooks/                    # Claude Code hooks 系统
+│   ├── README.md             # Hooks 详细文档
+│   ├── QUICK_START.md        # 快速开始指南
+│   ├── INTEGRATION.md        # 集成说明
+│   ├── Makefile              # 测试和验证工具
+│   ├── smart-lint.sh         # 智能代码检查
+│   ├── smart-test.sh         # 智能测试运行
+│   ├── statusline.sh         # 状态栏显示
+│   ├── ntfy-notifier.sh      # 通知系统
+│   ├── common-helpers.sh     # 公共工具函数
+│   ├── lint-*.sh             # 各种语言的代码检查脚本
+│   ├── test-*.sh             # 各种语言的测试脚本
+│   ├── spec/                 # ShellSpec 测试套件
+│   └── 示例配置文件...
+├── commands/                 # Claude Code 自定义命令
+│   ├── check.md
+│   ├── next.md
+│   ├── prompt.md
+│   └── validate.md
+└── docs/                     # 技术文档
+    ├── claude-notify-go-design.md
+    └── claude-remote-setup.md
 ```
 
-## ⚠️ Important Notice
+## 快速开始
 
-**This project is experimental and token-intensive.** I'm actively testing these agents with Claude Max subscription ($200/month) - expect high token consumption during complex workflows. Use with caution and monitor your usage.
-
-## 🚀 Quick Start (2 Minutes)
-
-### 1. Install the Agents
-```bash
-git clone https://github.com/vijaythecoder/awesome-claude-agents.git
-cp -r awesome-claude-agents/agents ~/.claude/
-```
-
-### 2. Configure for Your Project
-Navigate to your project directory and run:
+### 1. 复制到你的项目
 
 ```bash
-claude "Use team-configurator to set up my AI development team"
+# 复制整个工具集到你的项目
+cp -r claude-code-tools /path/to/your/project/.claude-tools
+
+# 或者只复制 hooks 目录
+cp -r claude-code-tools/hooks /path/to/your/project/.claude/hooks
 ```
 
-### 3. Start Building
+### 2. 配置 Claude Code
+
+创建 Claude Code 配置文件 `~/.claude/settings.json`:
+
+```json
+{
+  "env": {
+    "BASH_DEFAULT_TIMEOUT_MS": "300000",
+    "BASH_MAX_TIMEOUT_MS": "600000"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/hooks/statusline.sh",
+    "padding": 0
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/smart-lint.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/smart-test.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/ntfy-notifier.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### 3. 安装 hooks 到 Claude Code
+
 ```bash
-claude "Build a complete user authentication system"
+cd claude-code-tools/hooks
+./integrate.sh  # 自动集成到 ~/.claude/hooks/
 ```
 
-Your AI team will automatically use the right specialists for your tech stack!
+### 4. 配置项目级 CLAUDE.md
 
-## 🎯 How Auto-Configuration Works
+复制 `CLAUDE.md` 到你的项目根目录，根据项目需要进行自定义。
 
-The team-configurator agent is your AI team setup expert. When invoked, it:
+## 主要功能
 
-1. **Checks Existing Setup** - Looks for CLAUDE.md and preserves your customizations
-2. **Analyzes Your Stack** - Uses project-analyst to detect frameworks and patterns
-3. **Scans Available Agents** - Discovers all agents in ~/.claude/agents/
-4. **Creates Smart Mappings** - Routes tasks to the perfect specialist
-5. **Updates CLAUDE.md** - Saves configuration without removing existing content
+### Hooks 系统
 
-### Three-Phase Orchestration
+- **smart-lint.sh**: 自动检测项目类型并运行相应的代码检查工具
+- **smart-test.sh**: 自动检测并运行项目测试
+- **statusline.sh**: 显示项目状态信息
+- **ntfy-notifier.sh**: 发送通知到 ntfy.sh 服务
 
-Your Tech Lead coordinates work through:
-- **Research Phase** - Multiple specialists gather information in parallel
-- **Planning Phase** - Creates tasks with TodoWrite, identifying dependencies
-- **Execution Phase** - Agents work together, sharing context efficiently
+### 支持的语言和工具
 
-Example output for a Django + React project:
-```markdown
-✅ Project Optimization Complete!
+- **Go**: golangci-lint, go test, go fmt
+- **Python**: flake8, pytest, black
+- **JavaScript/TypeScript**: ESLint, Prettier, Jest
+- **Shell**: ShellCheck
+- **Tilt**: buildifier, Python linting for Tiltfiles
 
-Detected Stack:
-- Backend: Django 4.2 (Python)
-- Frontend: React 18 with TypeScript
-- Database: PostgreSQL
+### 自定义命令
 
-Configured Specialists:
-- API: @django-api-developer
-- Backend: @django-backend-expert
-- Frontend: @react-component-architect
-- Database: @django-orm-expert
+- `/check`: 运行项目检查
+- `/next`: 获取下一步建议
+- `/prompt`: 生成提示
+- `/validate`: 验证代码
 
-Your AI development team is ready!
+## 配置
+
+### 环境变量
+
+```bash
+# 启用调试模式
+export CLAUDE_HOOKS_DEBUG=1
+
+# 配置 ntfy 通知
+export NTFY_TOPIC="your-topic"
+export NTFY_SERVER="https://ntfy.sh"
+
+# 项目特定配置
+export PROJECT_TYPE="go"  # 强制项目类型
 ```
 
-## 👥 Meet Your AI Development Team
+### 项目配置文件
 
-### 🎭 Orchestrators (3 agents)
-- **[Tech Lead Orchestrator](agents/orchestrators/tech-lead-orchestrator.md)** - Coordinates complex projects through three-phase workflow
-- **[Project Analyst](agents/orchestrators/project-analyst.md)** - Detects your tech stack and enables smart routing
-- **[Team Configurator](agents/orchestrators/team-configurator.md)** - Sets up your perfect AI development team automatically
+在项目根目录创建 `.claude-hooks-config.sh`:
 
-### 💼 Framework Specialists (15 agents)
-- **Laravel** - Backend Expert, API Architect, Eloquent Expert
-- **Django** - Backend Expert, API Developer, ORM Expert  
-- **Rails** - Backend Expert, API Developer, ActiveRecord Expert
-- **React** - Component Architect, State Manager, Next.js Expert
-- **Vue** - Component Architect, State Manager, Nuxt Expert
+```bash
+#!/bin/bash
+# 项目特定的 hooks 配置
 
-### 🌐 Universal Experts (4 agents)
-- **[Backend Developer](agents/universal/backend-developer.md)** - Polyglot programmer for any backend
-- **[Frontend Developer](agents/universal/frontend-developer.md)** - Modern UI for any framework
-- **[API Architect](agents/universal/api-architect.md)** - RESTful and GraphQL design
-- **[Tailwind CSS Expert](agents/universal/tailwind-css-expert.md)** - Pixel-perfect responsive designs
+# 自定义 lint 命令
+CUSTOM_LINT_CMD="make lint"
 
-### 🔧 Core Team (4 agents)
-- **[Code Archaeologist](agents/core/code-archaeologist.md)** - Explores and documents any codebase
-- **[Code Reviewer](agents/core/code-reviewer.md)** - Ensures quality and best practices
-- **[Performance Optimizer](agents/core/performance-optimizer.md)** - Makes everything blazing fast
-- **[Documentation Specialist](agents/core/documentation-specialist.md)** - Creates clear, comprehensive documentation
+# 自定义测试命令  
+CUSTOM_TEST_CMD="make test"
 
-**Total: 26 specialized agents** working together to build your projects!
-
-[Browse all agents →](agents/)
-
-## 🎬 Real-World Examples
-
-### E-commerce Shopping Cart
-```
-You: "Add a shopping cart to my online store where users can add products, 
-update quantities, and see the total price with tax calculation"
-
-Tech Lead orchestrates:
-→ Research: 
-  • Project Analyst detects Laravel + Vue.js stack
-  • Code Archaeologist examines existing product/user models
-  • API Architect reviews current endpoint patterns
-  
-→ Planning: Creates tasks for cart schema, API endpoints, UI components
-  
-→ Execution:
-  • Laravel Backend Expert creates Cart model and relationships
-  • Laravel API Architect builds RESTful cart endpoints
-  • Vue Component Architect implements reactive cart sidebar
-  • Backend Developer integrates tax calculation API
-
-Result: Working cart with persistent storage, guest checkout support, 
-        and automatic tax calculation based on user location
+# 忽略特定文件模式
+IGNORE_PATTERNS=("*.generated.go" "vendor/*")
 ```
 
-### User Authentication System
+### 忽略文件
+
+创建 `.claude-hooks-ignore` 文件来忽略特定文件或目录:
+
 ```
-You: "I need users to sign up with email verification, login with remember me 
-option, and reset forgotten passwords"
+# 忽略生成的文件
+*.generated.go
+*_gen.go
 
-Tech Lead orchestrates:
-→ Research:
-  • Project Analyst identifies Django + React setup
-  • Code Reviewer checks security requirements
-  • Django Backend Expert reviews existing User model
-  
-→ Planning: User model extension, JWT tokens, email templates, auth forms
-  
-→ Execution:
-  • Django Backend Expert implements registration with email verification
-  • Django API Developer creates secure auth endpoints
-  • React Component Architect builds responsive login/signup forms
-  • Performance Optimizer adds rate limiting and caching
+# 忽略依赖目录
+node_modules/
+vendor/
+__pycache__/
 
-Result: Complete auth system with JWT tokens, secure password hashing,
-        email verification, and forgot password flow
+# 忽略构建输出
+build/
+dist/
+target/
 ```
 
-### Analytics Dashboard
-```
-You: "Show me daily active users, revenue trends for last 30 days, and 
-top-selling products in a dashboard"
+## 测试
 
-Tech Lead orchestrates:
-→ Research:
-  • Project Analyst detects Rails + React with PostgreSQL
-  • Performance Optimizer profiles current query performance
-  • Rails Backend Expert identifies data sources
-  
-→ Planning: Aggregation queries, caching strategy, chart components
-  
-→ Execution:
-  • Rails ActiveRecord Expert writes optimized analytics queries
-  • Performance Optimizer implements Redis caching layer
-  • React Component Architect builds interactive Chart.js visualizations
-  • Rails API Developer creates efficient data endpoints
-
-Result: Real-time dashboard with sub-second load times, export functionality,
-        and mobile-responsive design
+```bash
+cd hooks
+make test    # 运行所有测试
+make lint    # 运行代码检查
+make check   # 运行 lint + test
 ```
 
-## 🔥 Why Teams Beat Solo AI
+## 故障排除
 
-- **Specialized Expertise**: Each agent masters their domain with deep, current knowledge
-- **Real Collaboration**: Agents coordinate seamlessly, sharing context and handing off tasks
-- **Tailored Solutions**: Get code that matches your exact stack and follows its best practices
-- **Parallel Execution**: Multiple specialists work simultaneously for faster delivery
+### 调试 hooks
 
-## 📈 The Impact
+```bash
+# 启用详细输出
+export CLAUDE_HOOKS_DEBUG=1
 
-- **Ship Faster** - Complete features in minutes, not days
-- **Better Code Quality** - Every line follows best practices
-- **Learn As You Code** - See how experts approach problems
-- **Scale Confidently** - Architecture designed for growth
+# 手动运行 hook 进行测试
+echo '{"eventType": "PostToolUse", "toolName": "Write"}' | ./hooks/smart-lint.sh
+```
 
-## 📚 Learn More
+### 常见问题
 
-- [How Agent Teams Collaborate](docs/agent-team.md) - See the magic behind team coordination
-- [Creating Custom Agents](docs/creating-agents.md) - Build specialists for your needs
-- [Architecture Guide](docs/architecture.md) - Technical deep dive
-- [Best Practices](docs/best-practices.md) - Get the most from your AI team
+1. **Hooks 不执行**: 检查文件权限 `chmod +x ~/.claude/hooks/*.sh`
+2. **找不到命令**: 确保相关工具已安装 (golangci-lint, shellcheck 等)
+3. **测试失败**: 检查项目结构是否符合预期
 
-## 💬 Join The Community
+## 自定义和扩展
 
-- ⭐ **Star this repo** to show support
-- 🐛 [Report issues](https://github.com/vijaythecoder/awesome-claude-agents/issues)
-- 💡 [Share ideas](https://github.com/vijaythecoder/awesome-claude-agents/discussions)
-- 🎉 [Success stories](https://github.com/vijaythecoder/awesome-claude-agents/discussions/categories/show-and-tell)
+### 添加新的语言支持
 
-## 📄 License
+1. 创建 `lint-newlang.sh` 和 `test-newlang.sh`
+2. 在 `smart-lint.sh` 和 `smart-test.sh` 中添加检测逻辑
+3. 添加相应的测试用例
 
-MIT License - Use freely in your projects!
+### 自定义通知
 
-## Star History
+修改 `ntfy-notifier.sh` 或创建自己的通知脚本。
 
-[![Star History Chart](https://api.star-history.com/svg?repos=vijaythecoder/awesome-claude-agents&type=Date)](https://www.star-history.com/#vijaythecoder/awesome-claude-agents&Date)
----
+## 许可证
 
-<p align="center">
-  <strong>Transform Claude Code into an AI development team that ships production-ready features</strong><br>
-  <em>Simple setup. Powerful results. Just describe and build.</em>
-</p>
+使用 MIT 许可证。
 
-<p align="center">
-  <a href="https://github.com/vijaythecoder/awesome-claude-agents">GitHub</a> •
-  <a href="docs/architecture.md">Documentation</a> •
-  <a href="https://github.com/vijaythecoder/awesome-claude-agents/discussions">Community</a>
-</p>
+## 贡献
+
+欢迎提交 issue 和 pull request 来改进这个工具集。
